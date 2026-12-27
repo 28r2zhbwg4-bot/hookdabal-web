@@ -220,6 +220,7 @@
   .shot-row { display: grid; grid-template-columns: 1fr auto; gap: 14px; margin-top: 14px; align-items: stretch; }
   .shot-thumb { height: 158px; border-radius: 14px; }
   .shot-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .shot-thumb:not(.shot-phone) img { object-position: top center; }
   .shot-phone { height: 158px; aspect-ratio: 378 / 840; background: #e8e0d4; }
 
   .tag {
@@ -336,6 +337,7 @@
     .hero-visual { padding: 20px 14px 52px 0; }
     .phone-float { width: 104px; right: -4px; bottom: 2px; border-width: 3px; border-radius: 16px; }
     .float-badge { font-size: 11px; padding: 7px 12px; left: 8px; }
+    .hero-caption { padding-right: 112px; font-size: 11.5px; line-height: 1.45; }
   }
   @media (max-width: 520px) {
     body { font-size: 16px; }
@@ -354,8 +356,14 @@
     .shot-thumb { height: 124px; }
     .shot-phone { height: 124px; }
     .faq summary { font-size: 1.16rem; }
-    .contact-card { border-radius: 22px; }
-    .contact-card .btn.lg { padding: 14px 20px; font-size: 14.5px; max-width: 100%; white-space: normal; word-break: break-word; }
+    .contact-card { border-radius: 22px; padding: 38px 20px; }
+    .contact-card .btn.lg { padding: 14px 16px; font-size: 13.5px; gap: 7px; max-width: 100%; white-space: normal; word-break: normal; overflow-wrap: anywhere; }
+    .contact-card .btn.lg svg { width: 15px; height: 15px; }
+  }
+  @media (max-width: 360px) {
+    .contact-card { padding: 34px 14px; }
+    .contact-card .btn.lg { padding: 13px 10px; font-size: 12.5px; gap: 5px; }
+    .contact-card .btn.lg svg { width: 13px; height: 13px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -586,7 +594,7 @@
   </section>
 
   <!-- ================= FAQ ================= -->
-  <section class="section" id="faq">
+  <section class="section faq" id="faq">
     <div class="wrap faq-grid">
       <div class="sec-head">
         <p class="kicker">Questions</p>
