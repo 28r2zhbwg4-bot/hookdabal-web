@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rose Barn — Ocala's Drive-Thru Flower Shop | 912 NE 14th St</title>
+<meta name="description" content="The Rose Barn is Ocala's first drive-thru flower shop — grab-and-go bouquets, custom arrangements, a micro nursery and the Bouquet Bar at 912 NE 14th St, Ocala, FL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23a63d54'/%3E%3Cpath d='M32 15c8 8 11 14 11 21a11 11 0 0 1-22 0c0-7 3-13 11-21Z' fill='%23fbf4f1'/%3E%3Ccircle cx='32' cy='36' r='5' fill='%23a63d54'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --cream: #fbf5f2;
+    --cream-2: #f5e6e3;
+    --ink: #2c1b20;
+    --muted: #735a60;
+    --rose: #a63d54;
+    --rose-dark: #7c2a3d;
+    --sage: #5e7356;
+    --gold: #c18d43;
+    --line: #ecd9d7;
+    --white: #ffffff;
+    --shadow: 0 24px 50px -28px rgba(44, 27, 32, .5);
+    --radius: 24px;
+    --max: 1140px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.62; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; margin: 0;
+  }
+  a { color: inherit; }
+  svg { display: block; max-width: 100%; }
+
+  .preview-bar { background: var(--ink); color: #f6e4e2; font-size: 13px; letter-spacing: .02em; padding: 9px 18px; text-align: center; }
+  .preview-bar strong { color: #f1b7be; font-weight: 600; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(251, 245, 242, .93); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark { width: 42px; height: 42px; border-radius: 50%; background: var(--rose); display: grid; place-items: center; color: #fff; flex: 0 0 auto; }
+  .brand-mark svg { width: 24px; height: 24px; }
+  .brand-name { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 21px; line-height: 1.05; }
+  .brand-sub { display: block; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .links { display: flex; align-items: center; gap: 25px; }
+  .links a { text-decoration: none; font-size: 15px; opacity: .85; }
+  .links a:hover { opacity: 1; color: var(--rose-dark); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; background: var(--rose); color: #fff; border: 1px solid transparent; transition: transform .15s ease, background .15s ease; white-space: nowrap; }
+  .btn:hover { transform: translateY(-1px); background: var(--rose-dark); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--cream); }
+  .btn.small { padding: 10px 16px; font-size: 14px; }
+  .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+  .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
+
+  /* Hero */
+  .hero { padding: 66px 0 48px; position: relative; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 50px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--rose-dark); font-weight: 700; margin-bottom: 18px; }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  .hero h1 { font-size: clamp(2.7rem, 5.6vw, 4.7rem); }
+  .hero h1 em { font-style: italic; color: var(--rose); }
+  .hero p.lead { font-size: clamp(1.02rem, 1.4vw, 1.19rem); color: var(--muted); margin: 22px 0 28px; max-width: 33em; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rating-row { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; margin-top: 30px; font-size: 14px; color: var(--muted); }
+  .stars { color: var(--gold); letter-spacing: 2px; font-size: 15px; }
+  .rating-row strong { color: var(--ink); }
+
+  .photo-frame { position: relative; border-radius: 30px; overflow: hidden; background: linear-gradient(150deg, #f7d5d8 0%, #e79aa6 46%, #a63d54 100%); box-shadow: var(--shadow); aspect-ratio: 4 / 4.5; display: flex; align-items: flex-end; }
+  .photo-frame.alt { aspect-ratio: 16 / 10; background: linear-gradient(150deg, #e9efdf 0%, #b9cba6 55%, #5e7356 100%); }
+  .photo-art { position: absolute; inset: 0; display: grid; place-items: center; opacity: .95; }
+  .photo-art svg { width: 66%; height: auto; }
+  .photo-caption { width: 100%; padding: 16px 20px; background: rgba(44, 27, 32, .72); color: #fbece9; font-size: 12.5px; letter-spacing: .04em; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .photo-caption .tag { border: 1px solid rgba(251, 236, 233, .55); border-radius: 999px; padding: 3px 10px; white-space: nowrap; font-size: 11px; }
+
+  /* Info strip */
+  .info-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--cream-2); }
+  .info-strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .info-cell { padding: 20px 22px; border-left: 1px solid var(--line); }
+  .info-cell:first-child { border-left: 0; padding-left: 0; }
+  .info-cell .k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .info-cell .v { font-weight: 600; font-size: 15px; }
+  .info-cell .v small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+
+  section { padding: 80px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(2rem, 3.4vw, 2.95rem); }
+  .sec-head p { margin: 10px 0 0; color: var(--muted); max-width: 36em; }
+  .label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--rose-dark); font-weight: 700; margin-bottom: 10px; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; position: relative; box-shadow: 0 14px 30px -28px rgba(44,27,32,.55); }
+  .step .num { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 46px; line-height: 1; color: #e5b7bd; }
+  .step h3 { font-size: 23px; margin: 12px 0 8px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  /* Offer cards */
+  .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .offer { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; display: flex; flex-direction: column; gap: 8px; }
+  .offer .ico { width: 46px; height: 46px; border-radius: 14px; background: #f8e2e4; color: var(--rose); display: grid; place-items: center; margin-bottom: 6px; }
+  .offer .ico svg { width: 24px; height: 24px; }
+  .offer h3 { font-size: 22px; }
+  .offer p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .offer .tagline { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--rose-dark); font-weight: 700; }
+
+  /* Story */
+  .story { background: var(--cream-2); }
+  .story-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 46px; align-items: center; }
+  .story-copy p { color: #5f4c51; margin: 0 0 16px; font-size: 16px; }
+  .story-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
+  .fact { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .fact b { display: block; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 27px; line-height: 1; }
+  .fact span { font-size: 12.5px; color: var(--muted); }
+
+  /* Visit */
+  .visit { background: #2c1b20; color: #f9ece9; }
+  .visit .label { color: #e8a3ad; }
+  .visit .sec-head p { color: #cdb8bc; }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .visit-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13); border-radius: var(--radius); padding: 30px; }
+  .visit-card h3 { font-size: 22px; margin-bottom: 14px; }
+  .hours-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .hours-table td { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .hours-table td:last-child { text-align: right; color: #f2cbd1; white-space: nowrap; }
+  .hours-table tr.closed td:last-child { color: #b9999f; }
+  .contact-list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .contact-list li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; gap: 12px; }
+  .contact-list li:last-child { border-bottom: 0; }
+  .contact-list .ci { width: 22px; flex: 0 0 auto; color: #e8a3ad; }
+  .contact-list .ci svg { width: 17px; height: 17px; margin-top: 4px; }
+  .contact-list a { color: #f6c7cd; text-decoration: none; }
+  .contact-list a:hover { text-decoration: underline; }
+  .map-box { margin-top: 22px; border-radius: 18px; border: 1px dashed rgba(255,255,255,.3); background: linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 36px 36px, linear-gradient(0deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 36px 36px, rgba(255,255,255,.04); height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; font-size: 13px; color: #c9b4b8; padding: 18px; }
+  .pin { width: 34px; height: 34px; border-radius: 50% 50% 50% 0; background: var(--rose); transform: rotate(-45deg); display: grid; place-items: center; }
+  .pin::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #2c1b20; }
+  .visit .btn.ghost { color: #f9ece9; border-color: rgba(255,255,255,.5); }
+  .visit .btn.ghost:hover { background: #f9ece9; color: #2c1b20; }
+
+  footer.site { background: var(--cream-2); border-top: 1px solid var(--line); padding: 44px 0 36px; font-size: 13.5px; color: var(--muted); }
+  .foot-grid { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+  .foot-brand { max-width: 340px; }
+  .foot-brand .brand-name { font-size: 20px; }
+  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .foot-links a { text-decoration: none; color: var(--ink); }
+  .foot-links a:hover { color: var(--rose-dark); }
+  .legal { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .story-grid, .visit-grid { grid-template-columns: 1fr; }
+    .photo-frame { aspect-ratio: 16 / 10; }
+    .steps, .offer-grid { grid-template-columns: 1fr 1fr; }
+    .info-strip .wrap { grid-template-columns: 1fr 1fr; }
+    .info-cell { border-left: 0; padding-left: 0; }
+    .info-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .story-facts { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .links { position: absolute; top: 74px; left: 0; right: 0; background: var(--cream); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 22px 16px; display: none; }
+    .links.open { display: flex; }
+    .links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .nav-toggle { display: block; }
+    .steps, .offer-grid, .story-facts { grid-template-columns: 1fr; }
+    .hero { padding-top: 42px; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <strong>Free homepage preview</strong> made for The Rose Barn · concept only, not an official site yet
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="The Rose Barn home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c4 4 5.6 7 5.6 10.4A5.6 5.6 0 0 1 12 19a5.6 5.6 0 0 1-5.6-5.6C6.4 10 8 7 12 3Z" fill="#fff"/><circle cx="12" cy="13" r="2.1" fill="#a63d54"/><path d="M12 19v2.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">The Rose Barn</span>
+        <span class="brand-sub">Ocala, Florida</span>
+      </span>
+    </a>
+    <nav class="links" id="navlinks" aria-label="Main">
+      <a href="#what">What's Here</a>
+      <a href="#bouquet-bar">Bouquet Bar</a>
+      <a href="#story">Our Story</a>
+      <a href="#visit">Visit</a>
+      <a class="btn small" href="tel:+13523004652">Call (352) 300‑4652</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Ocala's first drive‑thru flower shop</div>
+        <h1>Flowers you can pick up <em>without leaving the car.</em></h1>
+        <p class="lead">Grab-and-go bouquets at the window, custom arrangements, a micro nursery, a little gift shop — and the Bouquet Bar. Pull into 912 NE 14th St and leave with something blooming.</p>
+        <div class="hero-cta">
+          <a class="btn" href="tel:+13523004652">Call (352) 300‑4652</a>
+          <a class="btn ghost" href="#what">What's at the Barn</a>
+          <a class="btn ghost" href="https://www.facebook.com/therosebarndrivethruflowershop" target="_blank" rel="noopener">Message us on Facebook</a>
+        </div>
+        <div class="rating-row">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> <strong>4.9</strong> · 104 Google reviews</span>
+          <span><strong>Mon–Fri 9–6</strong> · Sat 10–4 · Sun closed</span>
+        </div>
+      </div>
+
+      <div class="photo-frame" role="img" aria-label="Photo placeholder — add a real photo of the Rose Barn storefront and bouquets">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 460" fill="none">
+            <circle cx="210" cy="210" r="170" fill="#fff" fill-opacity=".14"/>
+            <circle cx="210" cy="210" r="120" fill="#fff" fill-opacity=".12"/>
+            <g stroke="#fff" stroke-width="6" stroke-linecap="round">
+              <path d="M210 372V236" stroke-opacity=".85"/>
+              <path d="M210 292c-34-6-52-30-52-58 30 4 52 26 52 58Z" fill="#fff" fill-opacity=".85" stroke="none"/>
+              <path d="M210 262c34-6 52-30 52-58-30 4-52 26-52 58Z" fill="#fff" fill-opacity=".72" stroke="none"/>
+            </g>
+            <g fill="#fff">
+              <circle cx="210" cy="142" r="34" fill-opacity=".92"/>
+              <circle cx="168" cy="168" r="26" fill-opacity=".8"/>
+              <circle cx="252" cy="168" r="26" fill-opacity=".8"/>
+              <circle cx="180" cy="210" r="24" fill-opacity=".72"/>
+              <circle cx="240" cy="210" r="24" fill-opacity=".72"/>
+            </g>
+            <circle cx="210" cy="168" r="16" fill="#a63d54" fill-opacity=".9"/>
+            <path d="M98 388h224" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-opacity=".55"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — drop in a shot of the barn or a bouquet</span><span class="tag">Replace before launch</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="wrap">
+      <div class="info-cell"><div class="k">Find us</div><div class="v">912 NE 14th St <small>Ocala, FL 34470</small></div></div>
+      <div class="info-cell"><div class="k">Hours</div><div class="v">Mon–Fri 9–6 · Sat 10–4 <small>Closed Sunday</small></div></div>
+      <div class="info-cell"><div class="k">Phone</div><div class="v"><a href="tel:+13523004652" style="text-decoration:none">(352) 300‑4652</a></div></div>
+      <div class="info-cell"><div class="k">Follow</div><div class="v"><a href="https://www.facebook.com/therosebarndrivethruflowershop" target="_blank" rel="noopener" style="text-decoration:none">Facebook · @therosebarndrivethruflowershop</a></div></div>
+    </div>
+  </div>
+
+  <!-- STEPS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">How it works</div>
+          <h2>Pull up. Pick. Drive away blooming.</h2>
+          <p>The old Beverage Barn lane is now a flower lane — Ocala's first drive-thru flower shop.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Roll up to the window</h3>
+          <p>Stay in the car and browse the day's pick at the drive-thru window on NE 14th Street.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>Pick your bouquet</h3>
+          <p>Choose a ready-to-go bouquet, or tell us what you need and we'll make a custom arrangement.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>Off you go</h3>
+          <p>No parking, no fuss — or step inside to shop the micro nursery, gift shop and Bouquet Bar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S HERE -->
+  <section id="what" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">What's at the Barn</div>
+          <h2>More than a flower stop</h2>
+          <p>Everything below comes straight from what The Rose Barn has shared about its shop on NE 14th Street.</p>
+        </div>
+      </div>
+      <div class="offer-grid">
+        <article class="offer">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c-4-4-6-7-6-10.5A6 6 0 0 1 12 5a6 6 0 0 1 6 5.5C18 14 16 17 12 21Z"/><circle cx="12" cy="11" r="2.2"/></svg></div>
+          <span class="tagline">Drive‑thru</span>
+          <h3>Grab‑and‑go bouquets</h3>
+          <p>Fresh bouquets handed through the window so you can pick up flowers without leaving your car.</p>
+        </article>
+        <article class="offer">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19c2-6 6-9 14-10-1 8-4 12-10 14"/><path d="M5 19c3-3 7-5 11-6"/></svg></div>
+          <span class="tagline">Made to order</span>
+          <h3>Custom arrangements</h3>
+          <p>Prearranged bouquets for everyday moments, and custom floral arrangements for various occasions.</p>
+        </article>
+        <article class="offer">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21v-8"/><path d="M12 13C9 13 6 11 6 7c4 0 6 2 6 6Z"/><path d="M12 16c0-4 2-6 6-6 0 4-2 6-6 6Z"/></svg></div>
+          <span class="tagline">Green things</span>
+          <h3>Micro nursery</h3>
+          <p>Browse a small, curated nursery of plants to take home — a little garden next to the flower lane.</p>
+        </article>
+        <article class="offer">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16v11H4z"/><path d="M4 9l2-5h12l2 5"/><path d="M12 4v5"/></svg></div>
+          <span class="tagline">Little extra</span>
+          <h3>Gift shop add‑ons</h3>
+          <p>Cute add-ons and small gifts to pair with a bouquet — little extras the shop stocks to complement your flowers.</p>
+        </article>
+        <article class="offer" id="bouquet-bar">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16"/><path d="M7 20V9l5-5 5 5v11"/><path d="M12 4v16"/></svg></div>
+          <span class="tagline">Build your own</span>
+          <h3>The Bouquet Bar</h3>
+          <p>An interactive station where you pick the stems and design your own arrangement — at the storefront, Saturday markets and private events.</p>
+        </article>
+        <article class="offer">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div>
+          <span class="tagline">Weekends &amp; events</span>
+          <h3>Saturday markets &amp; private events</h3>
+          <p>Catch the Bouquet Bar at Saturday markets, or book it for a bridal shower, party or get-together.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <div class="story-copy">
+        <div class="label">Our story</div>
+        <h2 style="font-size:clamp(2rem,3.4vw,2.95rem);margin-bottom:18px">From Beverage Barn to Rose Barn.</h2>
+        <p>For nearly four decades, the little drive-thru at 912 NE 14th Street poured drinks for Ocala as the Beverage Barn. In January 2026, Jana M. Costa and Robin Leombrone reopened the lane as The Rose Barn — the city's first drive-through flower shop.</p>
+        <p>Local artist Heather Walton painted the building into a blooming floral landmark. Inside and around the lane you'll find grab-and-go bouquets, custom arrangements, a micro nursery, a small gift shop, and the Bouquet Bar.</p>
+        <p>It's meant to be a kid-friendly, family-friendly corner where neighbors can stop by, pick something pretty, and grow with the Barn.</p>
+        <div class="story-facts">
+          <div class="fact"><b>4.9★</b><span>104 Google reviews</span></div>
+          <div class="fact"><b>Jan 2026</b><span>grand opening</span></div>
+          <div class="fact"><b>14th St</b><span>former Beverage Barn</span></div>
+        </div>
+      </div>
+      <div class="photo-frame alt" role="img" aria-label="Photo placeholder — add a photo of the mural or the team">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 300" fill="none">
+            <rect x="78" y="118" width="264" height="150" rx="8" fill="#fff" fill-opacity=".9"/>
+            <path d="M60 118 210 44l150 74" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-opacity=".9" fill="none"/>
+            <rect x="166" y="160" width="88" height="108" rx="6" fill="#a63d54" fill-opacity=".8"/>
+            <circle cx="118" cy="176" r="18" fill="#e79aa6"/>
+            <circle cx="302" cy="176" r="18" fill="#e79aa6"/>
+            <path d="M210 44v74" stroke="#fff" stroke-width="8" stroke-opacity=".8"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — mural / team photo goes here</span><span class="tag">Replace before launch</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">Visit the Barn</div>
+          <h2>912 NE 14th St, Ocala, FL 34470</h2>
+          <p>Just off NE 14th Street — look for the painted barn and pull straight into the flower lane.</p>
+        </div>
+        <a class="btn" href="tel:+13523004652">Call (352) 300‑4652</a>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>Hours</h3>
+          <table class="hours-table">
+            <tr><td>Monday</td><td>9:00 AM – 6:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>9:00 AM – 6:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>9:00 AM – 6:00 PM</td></tr>
+            <tr><td>Thursday</td><td>9:00 AM – 6:00 PM</td></tr>
+            <tr><td>Friday</td><td>9:00 AM – 6:00 PM</td></tr>
+            <tr><td>Saturday</td><td>10:00 AM – 4:00 PM</td></tr>
+            <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+          </table>
+          <p style="font-size:12.5px;color:#b99aa0;margin:14px 0 0">Hours from The Rose Barn's Google Maps listing (Dec 2026). Holiday hours may differ — call ahead.</p>
+        </div>
+        <div class="visit-card">
+          <h3>Contact &amp; directions</h3>
+          <ul class="contact-list">
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span>912 NE 14th St, Ocala, FL 34470</span></li>
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><a href="tel:+13523004652">(352) 300‑4652</a></li>
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></span><a href="https://www.facebook.com/therosebarndrivethruflowershop" target="_blank" rel="noopener">Message The Rose Barn on Facebook</a></li>
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3"/><path d="M12 12c0 3-1 5-1 8M12 16c2 0 4-1 5-3"/><circle cx="12" cy="4.6" r="2"/><circle cx="7.4" cy="9" r="2"/><circle cx="16.6" cy="9" r="2"/></svg></span><span>Custom orders &amp; event/Bouquet Bar inquiries: call or message us</span></li>
+          </ul>
+          <div class="map-box">
+            <div class="pin" aria-hidden="true"></div>
+            <div>Map placeholder — embed a Google Map here before launch</div>
+            <a class="btn ghost small" href="https://maps.google.com/?cid=17432885251774059866" target="_blank" rel="noopener">Open in Google Maps →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-name">The Rose Barn</div>
+        <p style="margin:10px 0 0">912 NE 14th St, Ocala, FL 34470<br>(352) 300‑4652 · <a href="https://www.facebook.com/therosebarndrivethruflowershop" target="_blank" rel="noopener" style="color:inherit">Facebook</a></p>
+      </div>
+      <div class="foot-links">
+        <a href="#what">What's Here</a>
+        <a href="#bouquet-bar">Bouquet Bar</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Visit</a>
+      </div>
+    </div>
+    <div class="legal">
+      This is a free concept homepage preview made for The Rose Barn — it is not an official website, and no affiliation is implied. Business details (address, phone, hours, rating, opening date, owners and offerings) were taken from The Rose Barn's public Google Maps listing, its Facebook page and Ocala-News.com reporting (Jan 2026) as of December 2026. Photos are intentionally left as placeholders. © 2026
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.getElementById('navToggle');
+    var l = document.getElementById('navlinks');
+    if (!t || !l) return;
+    t.addEventListener('click', function () {
+      var open = l.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    l.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { l.classList.remove('open'); });
+    });
+  })();
+</script>
+</body>
+</html>

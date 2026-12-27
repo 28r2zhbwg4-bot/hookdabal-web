@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hookdabal — Simple websites for local businesses</title>
+<meta name="description" content="Hookdabal builds clean, one-page websites for local businesses that show up on Google but don't have a site yet. Free preview first. Pricing on request.">
+<meta name="theme-color" content="#15212c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2315212c'/%3E%3Cpath d='M15 10v13a8 8 0 0 0 16 0v-4' fill='none' stroke='%23f7f3ec' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='31' cy='15' r='3.6' fill='%23cf5a2c'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #15212c;
+    --ink-soft: #34434f;
+    --muted: #5d6a74;
+    --paper: #f7f3ec;
+    --paper-2: #efe8dc;
+    --card: #fffdf8;
+    --line: #e4dbcb;
+    --line-2: #d6c9b4;
+    --accent: #cf5a2c;
+    --accent-dark: #a8421c;
+    --accent-soft: #f8e4d7;
+    --gold: #e2a233;
+    --teal: #1f5e5a;
+    --radius: 20px;
+    --max: 1120px;
+    --shadow: 0 30px 60px -32px rgba(21, 33, 44, .40);
+    --shadow-sm: 0 14px 30px -18px rgba(21, 33, 44, .38);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  img, svg { display: block; }
+  img { max-width: 100%; }
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -.015em;
+    margin: 0;
+  }
+  h1 em, h2 em, h3 em { font-style: italic; color: var(--accent); }
+  p { margin: 0; }
+  a { color: inherit; }
+  ul { margin: 0; padding: 0; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { scroll-margin-top: 86px; }
+
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 100;
+    background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 0 0 10px 0;
+    text-decoration: none; font-size: 14px;
+  }
+  .skip:focus { left: 0; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* ---------- Header ---------- */
+  .site-head {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(247, 243, 236, .88);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(21, 33, 44, .08);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 74px; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; flex: none; }
+  .brand-mark { width: 40px; height: 40px; flex: none; border-radius: 12px; overflow: hidden; }
+  .brand-mark svg { width: 100%; height: 100%; }
+  .brand-name {
+    display: block; font-family: var(--serif); font-size: 23px; font-weight: 600;
+    letter-spacing: -.01em; line-height: 1;
+  }
+  .brand-sub {
+    display: block; font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--muted); margin-top: 4px; font-weight: 600;
+  }
+  .links { display: flex; align-items: center; gap: 28px; }
+  .links a { font-size: 15px; text-decoration: none; color: var(--ink-soft); opacity: .88; transition: color .15s ease, opacity .15s ease; }
+  .links a:hover { color: var(--accent-dark); opacity: 1; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 13px 22px; border-radius: 999px;
+    background: var(--accent); color: #fff;
+    font-family: var(--sans); font-weight: 600; font-size: 15.5px; line-height: 1.2;
+    text-decoration: none; border: 1.5px solid var(--accent);
+    box-shadow: 0 10px 22px -14px rgba(207, 90, 44, .95);
+    transition: transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+    white-space: nowrap; cursor: pointer;
+  }
+  .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-1px); }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); box-shadow: none; }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn.sm { padding: 10px 18px; font-size: 14.5px; }
+  .btn.light { background: var(--paper); color: var(--ink); border-color: var(--paper); box-shadow: none; }
+  .btn.light:hover { background: #fff; border-color: #fff; }
+  .btn.lg { padding: 16px 28px; font-size: 16.5px; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding: 76px 0 88px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(560px 380px at 90% 4%, rgba(207, 90, 44, .11), transparent 70%),
+      radial-gradient(460px 340px at 2% 98%, rgba(31, 94, 90, .09), transparent 70%);
+  }
+  .hero .wrap { position: relative; }
+  .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 56px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
+    font-weight: 600; color: var(--accent-dark);
+  }
+  .eyebrow::before { content: ""; width: 34px; height: 1.5px; background: currentColor; flex: none; }
+  .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); margin: 20px 0 22px; }
+  .hero .lead { font-size: clamp(1.02rem, 1.5vw, 1.16rem); color: var(--ink-soft); max-width: 33em; line-height: 1.66; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero-points {
+    display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px;
+    list-style: none; font-size: 14.5px; color: var(--ink-soft);
+  }
+  .hero-points li { display: flex; align-items: center; gap: 7px; }
+  .hero-points svg { width: 17px; height: 17px; color: var(--accent); flex: none; }
+
+  .hero-visual { position: relative; padding: 20px 18px 64px 0; }
+  .browser {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  .browser-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 14px; background: #f2ede4; border-bottom: 1px solid var(--line);
+  }
+  .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d6cbbb; flex: none; }
+  .browser-bar i:nth-child(1) { background: #e58a70; }
+  .browser-bar i:nth-child(2) { background: #e9c06d; }
+  .browser-bar i:nth-child(3) { background: #9cc49a; }
+  .browser-url {
+    flex: 1; margin-left: 8px; background: #fff; border: 1px solid var(--line);
+    border-radius: 999px; font-size: 11px; padding: 4px 12px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .browser-shot { width: 100%; height: auto; }
+  .phone-float {
+    position: absolute; right: -8px; bottom: 4px; width: 138px; aspect-ratio: 378 / 840;
+    border-radius: 22px; overflow: hidden; border: 4px solid #fff;
+    box-shadow: 0 26px 42px -20px rgba(21, 33, 44, .58); background: #e6ded1;
+  }
+  .phone-float img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .float-badge {
+    position: absolute; top: 0; left: 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); color: #f6efe4;
+    font-size: 12px; font-weight: 600; letter-spacing: .04em;
+    padding: 8px 14px; border-radius: 999px; box-shadow: var(--shadow-sm);
+  }
+  .float-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #7bc47f; flex: none; }
+  .hero-caption { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- Section headings ---------- */
+  .section { padding: 88px 0; }
+  .sec-head { max-width: 720px; margin-bottom: 44px; }
+  .kicker {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
+    font-weight: 600; color: var(--accent-dark); margin-bottom: 14px;
+  }
+  .kicker::before { content: ""; width: 28px; height: 1.5px; background: currentColor; flex: none; }
+  .sec-head h2 { font-size: clamp(2rem, 3.8vw, 3rem); margin-bottom: 16px; }
+  .sec-head .lede { color: var(--ink-soft); font-size: 1.05rem; max-width: 38em; }
+
+  /* ---------- How it works ---------- */
+  .how { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .step {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px 26px 30px;
+  }
+  .step-num {
+    display: flex; align-items: baseline; gap: 6px;
+    font-family: var(--serif); font-size: 2.7rem; line-height: 1; color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .step-num small { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .step h3 { font-size: 1.42rem; margin-bottom: 10px; }
+  .step p { color: var(--ink-soft); font-size: 15.5px; }
+
+  /* ---------- Sample work ---------- */
+  .project {
+    display: grid; grid-template-columns: 1.12fr .88fr; gap: 48px; align-items: center;
+    padding: 12px 0 60px;
+  }
+  .project + .project { padding-top: 60px; border-top: 1px solid var(--line); }
+  .project.reverse .project-gallery { order: 2; }
+  .project.reverse .project-info { order: 1; }
+  .project-gallery { min-width: 0; }
+
+  .shot {
+    display: block; background: #fff; border: 1px solid var(--line);
+    border-radius: 16px; overflow: hidden; text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .shot:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .shot-main .browser-bar { padding: 9px 12px; }
+  .shot-main img { width: 100%; height: auto; aspect-ratio: 1920 / 945; object-fit: cover; }
+
+  .shot-row { display: grid; grid-template-columns: 1fr auto; gap: 14px; margin-top: 14px; align-items: stretch; }
+  .shot-thumb { height: 158px; border-radius: 14px; }
+  .shot-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .shot-phone { height: 158px; aspect-ratio: 378 / 840; background: #e8e0d4; }
+
+  .tag {
+    display: inline-block; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 600; color: var(--accent-dark); background: var(--accent-soft);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .project-info h3 { font-size: clamp(2rem, 3.4vw, 2.8rem); margin-bottom: 6px; }
+  .place { color: var(--muted); font-size: 14px; letter-spacing: .04em; margin-bottom: 18px; }
+  .desc { color: var(--ink-soft); font-size: 16px; line-height: 1.68; }
+  .facts {
+    list-style: none; margin-top: 22px; padding-top: 18px;
+    border-top: 1px solid var(--line); display: grid; gap: 9px;
+    font-size: 14.5px; color: var(--ink-soft);
+  }
+  .facts li { display: flex; align-items: center; gap: 9px; }
+  .facts svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+  .facts strong { color: var(--ink); }
+  .project-actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .note {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 18px 22px; font-size: 14px; color: var(--muted); line-height: 1.62;
+  }
+  .note strong { color: var(--ink); }
+
+  /* ---------- Services ---------- */
+  .services { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .svc { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px 32px; }
+  .svc-icon {
+    width: 46px; height: 46px; border-radius: 13px; background: var(--ink); color: #f6efe4;
+    display: grid; place-items: center; margin-bottom: 20px;
+  }
+  .svc-icon svg { width: 23px; height: 23px; }
+  .svc h3 { font-size: 1.42rem; margin-bottom: 10px; }
+  .svc p { color: var(--ink-soft); font-size: 15.5px; }
+
+  .pricing {
+    margin-top: 26px; background: var(--ink); color: #f3ece0;
+    border-radius: var(--radius); padding: 30px 34px;
+    display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  }
+  .pricing h3 { font-size: 1.7rem; color: #fff; margin-bottom: 6px; }
+  .pricing p { color: #c7cfd6; font-size: 15px; max-width: 54ch; }
+
+  /* ---------- FAQ ---------- */
+  .faq-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: start; }
+  .faq-grid .sec-head { margin-bottom: 0; }
+  .faq-list { border-top: 1px solid var(--line-2); }
+  .faq details { border-bottom: 1px solid var(--line-2); padding: 20px 0; }
+  .faq summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between;
+    align-items: center; gap: 18px;
+    font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1.3;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; font-family: var(--sans); font-weight: 400; font-size: 1.7rem; line-height: 1;
+    color: var(--accent); flex: none; transition: transform .16s ease;
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin-top: 12px; color: var(--ink-soft); font-size: 15.5px; padding-right: 28px; }
+
+  /* ---------- Contact ---------- */
+  .contact { padding: 0 0 96px; }
+  .contact-card {
+    position: relative; overflow: hidden; background: var(--ink); color: #f3ece0;
+    border-radius: 28px; padding: clamp(38px, 6vw, 72px); text-align: center;
+  }
+  .contact-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(520px 320px at 12% 0%, rgba(207, 90, 44, .48), transparent 70%),
+      radial-gradient(440px 300px at 92% 100%, rgba(70, 132, 126, .30), transparent 70%);
+  }
+  .contact-card > * { position: relative; }
+  .kicker.center { justify-content: center; color: #ffb892; }
+  .contact-card h2 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); color: #fff; margin-bottom: 18px; }
+  .contact-card h2 em { color: #ffb48f; }
+  .contact-card .contact-lead { color: #cdd5db; max-width: 44em; margin: 0 auto 30px; font-size: 1.05rem; }
+  .contact-card .small { margin: 18px auto 0; font-size: 13.5px; color: #9eabb5; }
+
+  /* ---------- Footer ---------- */
+  .site-foot { border-top: 1px solid var(--line); padding: 38px 0 46px; color: var(--muted); font-size: 13.5px; }
+  .foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .foot-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+  .foot-brand .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
+  .foot-brand span { font-family: var(--serif); font-size: 19px; font-weight: 600; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13.5px; }
+  .foot-links a { text-decoration: none; }
+  .foot-links a:hover { color: var(--accent-dark); }
+  .foot-fine { margin-top: 16px; max-width: 72em; line-height: 1.6; font-size: 12.5px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .links { display: none; }
+    .hero { padding: 48px 0 64px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { max-width: 620px; width: 100%; }
+    .project { grid-template-columns: 1fr; gap: 26px; padding-bottom: 48px; }
+    .project + .project { padding-top: 48px; }
+    .project.reverse .project-gallery { order: 0; }
+    .project.reverse .project-info { order: 1; }
+    .faq-grid { grid-template-columns: 1fr; gap: 26px; }
+  }
+  @media (max-width: 760px) {
+    .nav { height: 66px; }
+    .section { padding: 64px 0; }
+    .steps, .svc-grid { grid-template-columns: 1fr; }
+    .sec-head { margin-bottom: 32px; }
+    .pricing { flex-direction: column; align-items: flex-start; padding: 26px 24px; }
+    .contact { padding-bottom: 68px; }
+    .hero-visual { padding: 20px 14px 52px 0; }
+    .phone-float { width: 104px; right: -4px; bottom: 2px; border-width: 3px; border-radius: 16px; }
+    .float-badge { font-size: 11px; padding: 7px 12px; left: 8px; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 18px; }
+    .brand-name { font-size: 21px; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 11px; }
+    .brand-sub { font-size: 9px; }
+    .hero h1 { font-size: 2.4rem; }
+    .sec-head h2 { font-size: 1.95rem; }
+    .eyebrow { font-size: 11px; letter-spacing: .14em; gap: 9px; }
+    .eyebrow::before { width: 22px; }
+    .btn { padding: 12px 18px; font-size: 15px; }
+    .btn.sm { padding: 9px 15px; font-size: 13.5px; }
+    .hero-points { flex-direction: column; gap: 7px; }
+    .step, .svc { padding: 24px 22px 26px; }
+    .shot-thumb { height: 124px; }
+    .shot-phone { height: 124px; }
+    .faq summary { font-size: 1.16rem; }
+    .contact-card { border-radius: 22px; }
+    .contact-card .btn.lg { padding: 14px 20px; font-size: 14.5px; max-width: 100%; white-space: normal; word-break: break-word; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Hookdabal — back to top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" focusable="false"><rect width="40" height="40" rx="12" fill="#15212c"/><path d="M15 10v13a8 8 0 0 0 16 0v-4" fill="none" stroke="#f7f3ec" stroke-width="3.4" stroke-linecap="round"/><circle cx="31" cy="15" r="3.6" fill="#cf5a2c"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">Hookdabal</span>
+        <span class="brand-sub">Web Studio</span>
+      </span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#work">Sample work</a>
+      <a href="#how">How it works</a>
+      <a href="#services">What you get</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn sm" href="mailto:hookdabal.official@gmail.com?subject=Website%20inquiry">Get in touch</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= Hero ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Hookdabal · Web studio for local businesses</p>
+        <h1>Simple websites for <em>local businesses.</em></h1>
+        <p class="lead">You already show up on Google Search and Google Maps — just without a website of your own. We build a clean one-page site from your real address, hours, menu and contact details, and send it to you as a free preview before you decide anything.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#work">See sample work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn ghost" href="mailto:hookdabal.official@gmail.com?subject=Website%20inquiry">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+            Email us
+          </a>
+        </div>
+        <ul class="hero-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg>Free preview, no obligation</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg>One page, mobile-ready</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg>Pricing on request</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" role="img" aria-label="Sample one-page preview of White Story Cafe shown on desktop and mobile">
+        <div class="float-badge"><span class="dot"></span>Free preview · Concept only</div>
+        <div class="browser" aria-hidden="true">
+          <div class="browser-bar">
+            <i></i><i></i><i></i>
+            <span class="browser-url">sample preview — white-story-cafe</span>
+          </div>
+          <img class="browser-shot" src="assets/screenshots/white-story-cafe-desktop.png" width="1920" height="945" alt="">
+        </div>
+        <div class="phone-float" aria-hidden="true">
+          <img src="assets/screenshots/white-story-cafe-mobile.png" width="1920" height="945" alt="">
+        </div>
+        <p class="hero-caption" aria-hidden="true">Sample preview — White Story Cafe, Wake Forest, NC</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= How it works ================= -->
+  <section class="how section" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">How it works</p>
+        <h2>From Google listing to <em>real website</em>, in three steps.</h2>
+        <p class="lede">No forms to fill in and nothing to set up. We start from what is already public about your business, then let you decide if you want to go further.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01 <small>We find you</small></div>
+          <h3>We spot your listing</h3>
+          <p>We look for local businesses that appear on Google Search and Maps but do not have a website of their own yet. Your public listing — name, address, hours, reviews — is all we need to begin.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02 <small>We build it</small></div>
+          <h3>You get a free preview</h3>
+          <p>We turn your real details — address, hours, menu or services, phone and social links — into a polished one-page site. You receive the link and a few screenshots to look over, at no cost.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03 <small>You choose</small></div>
+          <h3>You decide what's next</h3>
+          <p>Like it? We connect your domain, make up to two rounds of edits and launch the site properly. Not for you? No problem — there is no obligation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Sample work ================= -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Sample work</p>
+        <h2>Two real businesses. <em>Two live previews.</em></h2>
+        <p class="lede">Both pages below are real, clickable one-page sites built from publicly available details. Open them on a phone or a computer — they work the same on both.</p>
+      </div>
+
+      <article class="project">
+        <div class="project-gallery">
+          <a class="shot shot-main" href="demos/white-story-cafe/" aria-label="Open the White Story Cafe sample preview">
+            <div class="browser-bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span class="browser-url">sample preview — white-story-cafe</span>
+            </div>
+            <img src="assets/screenshots/white-story-cafe-desktop.png" width="1920" height="945" alt="Desktop preview of the White Story Cafe one-page website" loading="lazy">
+          </a>
+          <div class="shot-row">
+            <a class="shot shot-thumb" href="demos/white-story-cafe/" aria-label="Preview the White Story Cafe menu section">
+              <img src="assets/screenshots/white-story-cafe-menu.png" width="1920" height="945" alt="Menu section of the White Story Cafe preview" loading="lazy">
+            </a>
+            <a class="shot shot-thumb shot-phone" href="demos/white-story-cafe/" aria-label="Preview White Story Cafe on mobile">
+              <img src="assets/screenshots/white-story-cafe-mobile.png" width="1920" height="945" alt="Mobile view of the White Story Cafe preview" loading="lazy">
+            </a>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="tag">Café · Breakfast &amp; brunch</p>
+          <h3>White Story Cafe</h3>
+          <p class="place">Wake Forest, North Carolina</p>
+          <p class="desc">A neighborhood café with a little Thai soul — homemade waffles, French toast, paninis and Thai-inspired teas on South White Street. The preview brings the menu, hours, ordering link and directions together on one warm page.</p>
+          <ul class="facts">
+            <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.1 1.2-6.6L2.5 9.5l6.6-.9L12 2.5z"/></svg><span><strong>4.6</strong> · 189 Google reviews</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg><span>Menu, hours, ordering &amp; directions in one scroll</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg><span>Desktop and mobile layouts</span></li>
+          </ul>
+          <div class="project-actions">
+            <a class="btn" href="demos/white-story-cafe/">View live preview
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reverse">
+        <div class="project-gallery">
+          <a class="shot shot-main" href="demos/the-rose-barn/" aria-label="Open The Rose Barn sample preview">
+            <div class="browser-bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span class="browser-url">sample preview — the-rose-barn</span>
+            </div>
+            <img src="assets/screenshots/the-rose-barn-desktop.png" width="1920" height="945" alt="Desktop preview of The Rose Barn one-page website" loading="lazy">
+          </a>
+          <div class="shot-row">
+            <a class="shot shot-thumb" href="demos/the-rose-barn/" aria-label="Preview The Rose Barn services section">
+              <img src="assets/screenshots/the-rose-barn-what.png" width="1920" height="945" alt="What's at The Rose Barn section of the preview" loading="lazy">
+            </a>
+            <a class="shot shot-thumb shot-phone" href="demos/the-rose-barn/" aria-label="Preview The Rose Barn on mobile">
+              <img src="assets/screenshots/the-rose-barn-mobile.png" width="1920" height="945" alt="Mobile view of The Rose Barn preview" loading="lazy">
+            </a>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="tag">Drive-thru flower shop</p>
+          <h3>The Rose Barn</h3>
+          <p class="place">Ocala, Florida</p>
+          <p class="desc">Ocala's first drive-thru flower shop — grab-and-go bouquets, custom arrangements, a micro nursery and the Bouquet Bar, in the former Beverage Barn on NE 14th Street. The preview leads with the story, what's at the barn and how to visit.</p>
+          <ul class="facts">
+            <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.1 1.2-6.6L2.5 9.5l6.6-.9L12 2.5z"/></svg><span><strong>4.9</strong> · 104 Google reviews</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg><span>Story, services, hours &amp; visit info in one scroll</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg><span>Desktop and mobile layouts</span></li>
+          </ul>
+          <div class="project-actions">
+            <a class="btn" href="demos/the-rose-barn/">View live preview
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <p class="note"><strong>About these samples:</strong> Both are independent concept previews built to show what a one-page site could look like. They are not official websites of the businesses shown. Details come from public listings (Google Maps and the businesses' own public pages) at the time each preview was made, and may change.</p>
+    </div>
+  </section>
+
+  <!-- ================= Services ================= -->
+  <section class="services section" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">What you get</p>
+        <h2>Everything a local shop needs to be found — <em>on one page.</em></h2>
+        <p class="lede">No bloated templates and no twenty-page sitemap. Just the details your customers actually look for, done properly.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc">
+          <div class="svc-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 7h5M9.5 11h5M9.5 15h3"/></svg>
+          </div>
+          <h3>One-page website</h3>
+          <p>A single, fast-loading page with your address, hours, menu or services, reviews and contact buttons — designed to look right on a phone first, and just as sharp on a desktop.</p>
+        </div>
+        <div class="svc">
+          <div class="svc-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+          </div>
+          <h3>Domain connection</h3>
+          <p>We publish the site and connect it to your own domain, so customers find you at your address — not buried under a social media page or an ordering link.</p>
+        </div>
+        <div class="svc">
+          <div class="svc-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.7-4M4 4v4h4M4 13a8 8 0 0 0 14.7 4M20 20v-4h-4"/></svg>
+          </div>
+          <h3>Two rounds of revisions</h3>
+          <p>After the first look, tell us what to change — wording, hours, colors, photos — and we refine the page. Two rounds of edits are included.</p>
+        </div>
+      </div>
+
+      <div class="pricing">
+        <div>
+          <h3>Pricing on request</h3>
+          <p>Every neighborhood business is a little different, so we quote each project individually. Send us a note and we will reply with a simple, flat quote for your business.</p>
+        </div>
+        <a class="btn light" href="mailto:hookdabal.official@gmail.com?subject=Quote%20request">Ask for a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div class="sec-head">
+        <p class="kicker">Questions</p>
+        <h2>Good to know <em>before you ask.</em></h2>
+        <p class="lede">A few things business owners usually want to check first. Anything else, just email us.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Is the preview really free?</summary>
+          <p>Yes. We build the first one-page preview before you commit to anything. If you like it, we talk about launching it properly; if not, there is no obligation.</p>
+        </details>
+        <details>
+          <summary>What do you need from me to start?</summary>
+          <p>Just your business name or a link to your Google Maps listing. We build the preview from the details that are already public — address, hours, menu or services, reviews and contact links — and you can correct anything that is out of date.</p>
+        </details>
+        <details>
+          <summary>What kind of businesses is this for?</summary>
+          <p>Local, independent businesses — cafés, florists, barbers, bakeries, shops and the like — that already show up on Google but do not have a website of their own yet.</p>
+        </details>
+        <details>
+          <summary>How much does a website cost?</summary>
+          <p>Pricing is on request. Email <a href="mailto:hookdabal.official@gmail.com">hookdabal.official@gmail.com</a> with your business name and we will send a straightforward quote.</p>
+        </details>
+        <details>
+          <summary>Do the sample sites belong to those businesses?</summary>
+          <p>No. The White Story Cafe and The Rose Barn pages are independent concept previews made to demonstrate the service. They are not official websites of those businesses.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Contact ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <p class="kicker center">Get in touch</p>
+        <h2>Want a free preview for <em>your business?</em></h2>
+        <p class="contact-lead">Send us your business name or a Google Maps link, and we will put together a one-page preview for you — no cost, no obligation. Pricing on request.</p>
+        <a class="btn light lg" href="mailto:hookdabal.official@gmail.com?subject=Free%20homepage%20preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          hookdabal.official@gmail.com
+        </a>
+        <p class="small">One page · Mobile-ready · Domain connection · Two rounds of revisions</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="#top" aria-label="Hookdabal — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false"><rect width="40" height="40" rx="12" fill="#15212c"/><path d="M15 10v13a8 8 0 0 0 16 0v-4" fill="none" stroke="#f7f3ec" stroke-width="3.4" stroke-linecap="round"/><circle cx="31" cy="15" r="3.6" fill="#cf5a2c"/></svg>
+        </span>
+        <span>Hookdabal</span>
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#work">Sample work</a>
+        <a href="#services">What you get</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:hookdabal.official@gmail.com">hookdabal.official@gmail.com</a>
+      </nav>
+    </div>
+    <p class="foot-fine">Simple websites for local businesses. Sample previews on this site are independent concept demonstrations and are not official websites of the businesses shown; business details come from publicly available listings and may change. © 2026 Hookdabal.</p>
+  </div>
+</footer>
+</body>
+</html>

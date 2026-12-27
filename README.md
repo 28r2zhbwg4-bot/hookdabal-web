@@ -1,0 +1,24 @@
+# Hookdabal — Simple websites for local businesses
+
+Public one-page studio site and sample previews for **Hookdabal**.
+
+- Live site: https://28r2zhbwg4-bot.github.io/hookdabal-web/
+
+## What's here
+
+| Path | Description |
+|---|---|
+| `index.html` | Hookdabal studio landing page (English, one page, self-contained CSS + inline SVG — no external resources) |
+| `demos/white-story-cafe/` | Sample one-page preview for White Story Cafe (Wake Forest, NC) + screenshots |
+| `demos/the-rose-barn/` | Sample one-page preview for The Rose Barn (Ocala, FL) + screenshots |
+| `assets/screenshots/` | Screenshots used on the landing page |
+
+## Notes
+
+- The demo sites are **independent concept previews** built to show what a one-page site could look like. They are not official websites of the businesses shown. Details come from public listings at the time each preview was made.
+- Pricing is on request.
+- Contact: hookdabal.official@gmail.com
+
+## Deployment
+
+Static site published with GitHub Pages from the `main` branch root. No build step.
