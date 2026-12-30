@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bean Box — Riverside Coffee Garden, Hay-on-Wye</title>
+<meta name="description" content="The Bean Box — a family-run coffee kiosk in a garden on the banks of the River Wye in Hay-on-Wye. Artisan coffee from James Gourmet Coffee, seasonal cakes and pastries, local artisan ice cream, and dogs very welcome. The Bridge, 4 Bridge St, Hay-on-Wye HR3 5DE.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231f6f6a'/%3E%3Cpath d='M20 26h20v10a10 10 0 0 1-10 10h0a10 10 0 0 1-10-10V26Z' fill='%23fffdf7'/%3E%3Cpath d='M40 29h4a4 4 0 0 1 0 8h-4' fill='none' stroke='%23fffdf7' stroke-width='3'/%3E%3Cpath d='M25 20c0-2 2-2 2-4M31 20c0-2 2-2 2-4' stroke='%23fffdf7' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f7f4ec;
+    --paper-2: #ece7d8;
+    --ink: #1c2a25;
+    --muted: #5b6a63;
+    --river: #1f6f6a;
+    --river-dark: #134f4b;
+    --fern: #3d7a4c;
+    --sun: #d9a83c;
+    --line: #d9d2c0;
+    --white: #fffdf7;
+    --deep: #11201c;
+    --shadow: 0 22px 48px -26px rgba(17, 32, 28, .55);
+    --radius: 22px;
+    --max: 1140px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    margin: 0;
+  }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+
+  .preview-bar {
+    background: var(--deep);
+    color: #e8e2d2;
+    font-size: 13px;
+    letter-spacing: .02em;
+    padding: 9px 18px;
+    text-align: center;
+  }
+  .preview-bar strong { color: #f0cf8a; font-weight: 600; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(247, 244, 236, .94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 76px; gap: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--river);
+    display: grid; place-items: center; color: #fff;
+    flex: 0 0 auto;
+  }
+  .brand-mark svg { width: 26px; height: 26px; }
+  .brand-name { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 20px; line-height: 1.05; }
+  .brand-sub { display: block; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .links { display: flex; align-items: center; gap: 24px; }
+  .links a { text-decoration: none; font-size: 15px; color: var(--ink); opacity: .82; }
+  .links a:hover { opacity: 1; color: var(--river-dark); }
+  .links a.btn { opacity: 1; color: #fff; font-size: 14px; }
+  .links a.btn:hover { color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; text-decoration: none;
+    font-weight: 600; font-size: 15px; letter-spacing: .01em;
+    background: var(--river); color: #fff; border: 1px solid transparent;
+    transition: transform .15s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); background: var(--river-dark); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn.sun { background: var(--sun); color: var(--deep); }
+  .btn.sun:hover { background: #c4932c; }
+  .btn.small { padding: 10px 16px; font-size: 14px; }
+  .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+  .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 64px 0 44px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--river-dark); font-weight: 700; margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.3rem); }
+  .hero h1 em { font-style: italic; color: var(--river); }
+  .hero p.lead { font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: var(--muted); margin: 22px 0 28px; max-width: 34em; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rating-row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-top: 30px; font-size: 14px; color: var(--muted); }
+  .stars { color: var(--sun); letter-spacing: 2px; font-size: 15px; }
+  .rating-row strong { color: var(--ink); }
+
+  .photo-frame {
+    position: relative; border-radius: 28px; overflow: hidden;
+    background: linear-gradient(160deg, #cfe4dd 0%, #7fb3aa 42%, #1f6f6a 100%);
+    box-shadow: var(--shadow);
+    aspect-ratio: 4 / 4.4;
+    display: flex; align-items: flex-end;
+  }
+  .photo-caption {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(17, 32, 28, .8);
+    color: #f2eddf;
+    font-size: 12.5px;
+    letter-spacing: .04em;
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  }
+  .photo-caption span.tag { border: 1px solid rgba(242, 237, 223, .55); border-radius: 999px; padding: 3px 10px; white-space: nowrap; font-size: 11px; }
+  .photo-art { position: absolute; inset: 0; display: grid; place-items: center; opacity: .95; }
+  .photo-art svg { width: 70%; height: auto; }
+
+  /* ---------- Info strip ---------- */
+  .info-strip {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--paper-2);
+  }
+  .info-strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .info-cell { padding: 20px 22px; border-left: 1px solid var(--line); }
+  .info-cell:first-child { border-left: 0; padding-left: 0; }
+  .info-cell .k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .info-cell .v { font-weight: 600; font-size: 15px; }
+  .info-cell .v small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 78px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+  .sec-head p { margin: 10px 0 0; color: var(--muted); max-width: 36em; }
+  .label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--river-dark); font-weight: 700; margin-bottom: 10px; }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .dish {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 24px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 12px 28px -26px rgba(28, 42, 37, .55);
+  }
+  .dish .dish-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .dish h3 { font-size: 21px; }
+  .dish .badge { align-self: flex-start; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--river-dark); border: 1px solid #bfd6d2; background: #edf5f3; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .dish p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .menu-note { margin-top: 26px; font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- Garden ---------- */
+  .garden { background: var(--deep); color: #eef0e6; }
+  .garden .label { color: #8fc9bf; }
+  .garden .sec-head p { color: #b9c4bb; }
+  .garden-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .g-card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13);
+    border-radius: var(--radius); padding: 28px 26px;
+  }
+  .g-card .num { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 30px; color: #f0cf8a; line-height: 1.1; }
+  .g-card h3 { font-size: 20px; margin: 8px 0 8px; }
+  .g-card p { margin: 0; font-size: 14.5px; color: #c3ccc3; }
+  .garden-tip {
+    margin-top: 22px; padding: 18px 22px; border-radius: 16px;
+    border: 1px dashed rgba(255,255,255,.28); font-size: 14px; color: #d5ddd4;
+  }
+
+  /* ---------- Visit ---------- */
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .visit-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+  .visit-card h3 { font-size: 22px; margin-bottom: 14px; }
+  .hours-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .hours-table td { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .hours-table td:last-child { text-align: right; color: var(--river-dark); white-space: nowrap; }
+  .hours-table tr.closed td:last-child { color: #9c9686; }
+  .hours-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .contact-list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .contact-list li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; }
+  .contact-list li:last-child { border-bottom: 0; }
+  .contact-list .ci { width: 22px; flex: 0 0 auto; color: var(--river); }
+  .contact-list .ci svg { width: 17px; height: 17px; margin-top: 4px; }
+  .contact-list a { color: var(--river-dark); text-decoration: none; }
+  .contact-list a:hover { text-decoration: underline; }
+  .map-box {
+    margin-top: 22px; border-radius: 18px; border: 1px dashed #b9c8c2;
+    background:
+      linear-gradient(90deg, rgba(31, 111, 106, .08) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(0deg, rgba(31, 111, 106, .08) 1px, transparent 1px) 0 0 / 36px 36px,
+      #f3f7f2;
+    height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    text-align: center; font-size: 13px; color: var(--muted); padding: 18px;
+  }
+  .pin { width: 34px; height: 34px; border-radius: 50% 50% 50% 0; background: var(--river); transform: rotate(-45deg); display: grid; place-items: center; }
+  .pin::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); }
+
+  /* ---------- Story ---------- */
+  .story { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .story-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 44px; align-items: center; }
+  .story-copy p { color: var(--muted); margin: 0 0 16px; font-size: 16px; }
+  .story-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
+  .fact { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .fact b { display: block; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 25px; line-height: 1.1; }
+  .fact span { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- Footer ---------- */
+  footer.site { background: var(--paper-2); border-top: 1px solid var(--line); padding: 44px 0 36px; font-size: 13.5px; color: var(--muted); }
+  .foot-grid { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+  .foot-brand { max-width: 360px; }
+  .foot-brand .brand-name { font-size: 20px; }
+  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .foot-links a { text-decoration: none; color: var(--ink); }
+  .foot-links a:hover { color: var(--river-dark); }
+  .legal { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .visit-grid, .story-grid { grid-template-columns: 1fr; }
+    .photo-frame { aspect-ratio: 16 / 10; }
+    .menu-grid, .garden-grid { grid-template-columns: 1fr 1fr; }
+    .info-strip .wrap { grid-template-columns: 1fr 1fr; }
+    .info-cell { border-left: 0; padding-left: 0; }
+    .info-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 720px) {
+    .links { position: absolute; top: 76px; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 22px 16px; display: none; }
+    .links.open { display: flex; }
+    .links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .nav-toggle { display: block; }
+    .menu-grid, .garden-grid, .story-facts { grid-template-columns: 1fr; }
+    .hero { padding-top: 40px; }
+    section { padding: 56px 0; }
+    .visit-card { padding: 24px 18px; }
+    .hours-table td:last-child { white-space: normal; padding-left: 12px; }
+    .photo-frame { aspect-ratio: 4 / 3; }
+    .photo-art { bottom: 92px; }
+    .photo-art svg { width: 46%; }
+    .photo-caption { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 16px; font-size: 11.5px; line-height: 1.4; }
+    .brand-name { font-size: 15.5px; }
+    .brand-sub { display: none; }
+    .brand-mark { width: 36px; height: 36px; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav { height: 60px; }
+    .links { top: 60px; }
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <strong>Free homepage preview</strong> made for The Bean Box · concept only, not an official site yet
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="The Bean Box home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 10.5h12v4.2a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-4.2Z" fill="#fff"/><path d="M16.5 11.5h2.2a2.4 2.4 0 0 1 0 4.8h-2.2" stroke="#fff" stroke-width="1.7"/><path d="M8.4 7.8c0-1.3 1.2-1.4 1.2-2.6M12 7.8c0-1.3 1.2-1.4 1.2-2.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M2.8 20.8c1.6-.8 3-.8 4.6 0 1.6.8 3 .8 4.6 0 1.6-.8 3-.8 4.6 0 1.6.8 3 .8 4.6 0" stroke="#8fc9bf" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">The Bean Box</span>
+        <span class="brand-sub">Hay-on-Wye · by the River Wye</span>
+      </span>
+    </a>
+    <nav class="links" id="navlinks" aria-label="Main">
+      <a href="#serve">What We Serve</a>
+      <a href="#garden">The Garden</a>
+      <a href="#visit">Find Us</a>
+      <a href="#story">Our Story</a>
+      <a class="btn small" href="tel:+447973119860">Call 07973 119860</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">The Bridge · Hay-on-Wye · Powys</div>
+        <h1>Coffee on the banks of <em>the River Wye.</em></h1>
+        <p class="lead">The Bean Box is a family-run coffee kiosk tucked into a garden at the edge of the River Wye in Hay-on-Wye — freshly ground artisan coffee, seasonal cakes and pastries, local ice cream, and a seat at the water's edge.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#visit">Find the garden →</a>
+          <a class="btn ghost" href="#serve">See what we serve</a>
+          <a class="btn ghost" href="tel:+447973119860">Call 07973 119860</a>
+        </div>
+        <div class="rating-row">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> <strong>4.8</strong> · 234 Google reviews</span>
+          <span><strong>Dog friendly</strong> — treats for dogs too</span>
+          <span><strong>Open all year round</strong></span>
+        </div>
+      </div>
+
+      <div class="photo-frame" role="img" aria-label="Photo placeholder — add a real photo of the garden seating by the River Wye">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 420" fill="none">
+            <circle cx="210" cy="210" r="168" fill="#fff" fill-opacity=".14"/>
+            <path d="M78 268c34-10 68-10 102 0s68 10 102 0 46-8 62-4" stroke="#fff" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/>
+            <path d="M78 300c34-10 68-10 102 0s68 10 102 0 46-8 62-4" stroke="#fff" stroke-opacity=".4" stroke-width="7" stroke-linecap="round"/>
+            <path d="M120 236h84v54a42 42 0 0 1-42 42h0a42 42 0 0 1-42-42v-54Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M204 252h18a20 20 0 0 1 0 40h-18" stroke="#fff" stroke-opacity=".94" stroke-width="12"/>
+            <path d="M146 206c0-14 10-14 10-26M172 206c0-14 10-14 10-26" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-opacity=".8"/>
+            <path d="M262 250c0-34 18-58 44-58 22 0 38 18 38 44 0 26-16 44-44 44" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-opacity=".55"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — drop in a shot of the riverside garden or a flat white by the water</span><span class="tag">Replace before launch</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="wrap">
+      <div class="info-cell"><div class="k">Where</div><div class="v">The Bridge, 4 Bridge St <small>Hay-on-Wye HR3 5DE</small></div></div>
+      <div class="info-cell"><div class="k">Winter hours</div><div class="v">Thu–Sat 9am–4pm <small>Open all year round</small></div></div>
+      <div class="info-cell"><div class="k">Phone</div><div class="v"><a href="tel:+447973119860" style="text-decoration:none">07973 119860</a></div></div>
+      <div class="info-cell"><div class="k">what3words</div><div class="v">/// vegans.again.intruded</div></div>
+    </div>
+  </div>
+
+  <!-- WHAT WE SERVE -->
+  <section id="serve">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">coffee · cake · ice cream</div>
+          <h2>What we serve</h2>
+          <p>A short, seasonal menu done properly: freshly ground coffee from a Welsh roastery, cakes and pastries sourced locally, and ice cream from a local maker.</p>
+        </div>
+        <a class="btn" href="https://www.facebook.com/thebeanboxhay" target="_blank" rel="noopener">Today's cakes on Facebook →</a>
+      </div>
+
+      <div class="menu-grid">
+        <article class="dish">
+          <div class="dish-top"><h3>Barista coffee</h3></div>
+          <span class="badge">James Gourmet Coffee</span>
+          <p>Freshly ground, locally produced barista coffee by James Gourmet Coffee — an artisanal Welsh roastery. Flat white, lattes, cappuccinos and the rest, made fresh to order.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Cakes &amp; pastries</h3></div>
+          <span class="badge">Seasonal &amp; local</span>
+          <p>A wide range of seasonal, locally sourced cakes and pastries — brownies, cookies and whatever the week's bake brings. Vegan sweet treats among them.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Ice cream &amp; cold drinks</h3></div>
+          <span class="badge">Local artisan</span>
+          <p>Local artisan ice cream, cold drinks, teas and hot chocolate — the easy choice for a slow afternoon on the riverbank.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Toasties &amp; snacks</h3></div>
+          <span class="badge">Light bites</span>
+          <p>Sweet or savoury snacks — sourdough cheese toasties, burgers and a small selection of homemade savouries — enough for a light lunch by the water.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Dogs welcome</h3></div>
+          <span class="badge">Treats on the menu</span>
+          <p>Dog-friendly, and we mean it: there are tasty treats on offer for four-legged guests too.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>The little bookshop</h3></div>
+          <span class="badge">In the garden</span>
+          <p>A small book stall in a vaulted cellar beside the garden, run by Tim — the local gardener who landscaped the whole plot.</p>
+        </article>
+      </div>
+
+      <p class="menu-note">The menu changes with the seasons and the week's bake. For today's cakes and specials, check the Facebook page or give us a ring on 07973 119860.</p>
+    </div>
+  </section>
+
+  <!-- THE GARDEN -->
+  <section id="garden" class="garden">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">Sit by the water</div>
+          <h2>The garden</h2>
+          <p>A quiet garden on the banks of the Wye, just under the bridge and a few minutes' walk from the centre of town — ample seating in the garden and at the water's edge, with the sound of the river and the wildlife for company.</p>
+        </div>
+        <a class="btn sun" href="https://maps.google.com/?cid=15032053720753098820" target="_blank" rel="noopener">Directions →</a>
+      </div>
+
+      <div class="garden-grid">
+        <div class="g-card">
+          <div class="num">01</div>
+          <h3>Garden seating</h3>
+          <p>Plenty of tables spread through the garden, landscaped by Tim, the local gardener — and a few steps from the bridge and the town centre.</p>
+        </div>
+        <div class="g-card">
+          <div class="num">02</div>
+          <h3>At the water's edge</h3>
+          <p>Seats right on the River Wye — sit back, watch the water go by and keep an eye out for the wildlife.</p>
+        </div>
+        <div class="g-card">
+          <div class="num">03</div>
+          <h3>A book with your coffee</h3>
+          <p>Browse the little bookshop in the vaulted cellar and take a few pages to a table by the river.</p>
+        </div>
+      </div>
+
+      <div class="garden-tip">
+        <strong>Find us:</strong> The Bridge, 4 Bridge Street, Hay-on-Wye HR3 5DE — just under the bridge, on the river path. what3words: <a href="https://w3w.co/vegans.again.intruded" target="_blank" rel="noopener" style="color:#f0cf8a">/// vegans.again.intruded</a>.
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">Plan your visit</div>
+          <h2>Find us</h2>
+          <p>We're open all year round. Current hours are Thursday to Saturday, 9am to 4pm — do check Facebook for seasonal changes before making a special trip.</p>
+        </div>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>Opening hours</h3>
+          <table class="hours-table">
+            <tr class="closed"><td>Monday</td><td>Closed</td></tr>
+            <tr class="closed"><td>Tuesday</td><td>Closed</td></tr>
+            <tr class="closed"><td>Wednesday</td><td>Closed</td></tr>
+            <tr><td>Thursday</td><td>9:00 am – 4:00 pm</td></tr>
+            <tr><td>Friday</td><td>9:00 am – 4:00 pm</td></tr>
+            <tr><td>Saturday</td><td>9:00 am – 4:00 pm</td></tr>
+            <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+          </table>
+          <p class="hours-note">Current hours from the cafe's Google listing (30 December 2026). Open all year round — hours change with the season, so check Facebook before a special trip.</p>
+        </div>
+
+        <div class="visit-card">
+          <h3>Get in touch</h3>
+          <ul class="contact-list">
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11.2A7 7 0 0 0 5 9.8C5 15.4 12 21 12 21Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <span>The Bridge, 4 Bridge Street<br>Hay-on-Wye, via Hereford HR3 5DE</span>
+            </li>
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h3.5l2 5-2.4 1.6a12 12 0 0 0 5.3 5.3L15 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <a href="tel:+447973119860">07973 119860</a>
+            </li>
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <a href="mailto:beanboxcoffee@gmail.com">beanboxcoffee@gmail.com</a>
+            </li>
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M14 8h3l2-3v10l-2-3h-3v6H5V2h9v6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <a href="https://www.facebook.com/thebeanboxhay" target="_blank" rel="noopener">facebook.com/thebeanboxhay</a>
+            </li>
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <a href="https://w3w.co/vegans.again.intruded" target="_blank" rel="noopener">what3words: /// vegans.again.intruded</a>
+            </li>
+          </ul>
+          <div class="map-box" role="img" aria-label="Map placeholder — embed a Google Map at launch">
+            <span class="pin" aria-hidden="true"></span>
+            <span><strong>Map placeholder</strong><br>Under the bridge, Hay-on-Wye HR3 5DE<br><a href="https://maps.google.com/?cid=15032053720753098820" target="_blank" rel="noopener" style="color:var(--river-dark)">Open in Google Maps →</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="story">
+    <div class="wrap story-grid">
+      <div class="photo-frame" style="aspect-ratio: 4 / 3.1; background: linear-gradient(150deg, #e7efe8 0%, #9cc4b4 48%, #3d7a4c 100%); box-shadow: none;">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 320" fill="none">
+            <path d="M40 250c40-16 80-16 120 0s80 16 120 0 60-12 100-4" stroke="#fff" stroke-opacity=".6" stroke-width="8" stroke-linecap="round"/>
+            <path d="M120 250V120M120 150c-30-16-56-14-74-4M120 138c28-20 56-20 76-6M120 108c-20-20-44-24-64-18M120 104c22-24 48-28 68-22" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-opacity=".82"/>
+            <circle cx="300" cy="120" r="34" fill="#fff" fill-opacity=".8"/>
+            <path d="M282 120h36M300 102v36" stroke="#3d7a4c" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — the garden, the bookshop or the river view</span><span class="tag">Replace before launch</span></div>
+      </div>
+
+      <div class="story-copy">
+        <div class="label">Family run · by the river</div>
+        <h2>A small family business on the riverbank</h2>
+        <p>The Bean Box is a family-run cafe kiosk on the banks of the picturesque River Wye, a few minutes' walk from the centre of Hay-on-Wye but a world away from the busy streets.</p>
+        <p>We pour freshly ground coffee from James Gourmet Coffee, a Welsh artisanal roastery, and offer a wide range of seasonal, locally sourced cakes and pastries, local artisan ice cream, teas, hot chocolate and cold drinks.</p>
+        <p>The garden was landscaped by Tim, the local gardener, who also runs the little bookshop in the vaulted cellar beside the seating. And dogs are welcome — with treats of their own.</p>
+        <div class="story-facts">
+          <div class="fact"><b>4.8 ★</b><span>234 Google reviews · 4.8 on Tripadvisor (95 reviews)</span></div>
+          <div class="fact"><b>All year</b><span>Open all year round</span></div>
+          <div class="fact"><b>Dog friendly</b><span>Treats for dogs on offer</span></div>
+          <div class="fact"><b>A few min</b><span>Walk from Hay town centre, under the bridge</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-name">The Bean Box</div>
+        <p style="margin:10px 0 0">The Bridge, 4 Bridge Street, Hay-on-Wye HR3 5DE · 07973 119860 · beanboxcoffee@gmail.com</p>
+      </div>
+      <div class="foot-links">
+        <a href="#serve">What We Serve</a>
+        <a href="#garden">The Garden</a>
+        <a href="#visit">Find Us</a>
+        <a href="#story">Our Story</a>
+        <a href="https://www.facebook.com/thebeanboxhay" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="legal">
+      This is a free, informal homepage preview created for The Bean Box by Hookdabal (Dohyun Jeong) on 30 December 2026. It is not an official website. All details — address, phone, opening hours, rating and descriptions — were taken from The Bean Box's own public listings (Google Maps, hay-on-wye.co.uk, Tripadvisor). Photos are placeholders. Prices, menu items and opening times can change — please check with the cafe before visiting.
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.getElementById('navToggle');
+    var l = document.getElementById('navlinks');
+    if (!t || !l) return;
+    t.addEventListener('click', function () {
+      var open = l.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    l.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'A') {
+        l.classList.remove('open');
+        t.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

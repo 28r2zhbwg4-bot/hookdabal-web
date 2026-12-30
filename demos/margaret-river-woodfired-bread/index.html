@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margaret River Woodfired Bread — Woodfired Sourdough Bakery, Margaret River WA</title>
+<meta name="description" content="Margaret River Woodfired Bread — traditionally cultured sourdough loaves made with certified organic ingredients and baked in woodfired ovens on Boodjidup Road, Margaret River. Hot bread from the ovens from 3pm, Tuesday to Saturday.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23a55a25'/%3E%3Cpath d='M14 34c4-12 14-18 22-18 8 0 14 6 14 14 0 8-6 14-16 14-10 0-18-4-20-10Z' fill='%23f8f1e4'/%3E%3Cpath d='M24 22l4 8M32 18l2 10M40 20l-1 10' stroke='%23a55a25' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --cream: #f8f1e4;
+    --cream-2: #efe3cf;
+    --ink: #2a1f17;
+    --muted: #6d5c4c;
+    --crust: #a55a25;
+    --crust-dark: #7d4219;
+    --wheat: #d9a441;
+    --gold: #c98a1e;
+    --line: #decdb4;
+    --white: #fffcf6;
+    --char: #241a12;
+    --shadow: 0 22px 48px -26px rgba(36, 26, 18, .55);
+    --radius: 22px;
+    --max: 1140px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    margin: 0;
+  }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+
+  .preview-bar {
+    background: var(--char);
+    color: #f3e6d2;
+    font-size: 13px;
+    letter-spacing: .02em;
+    padding: 9px 18px;
+    text-align: center;
+  }
+  .preview-bar strong { color: #f0c47e; font-weight: 600; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(248, 241, 228, .94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 76px; gap: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--crust);
+    display: grid; place-items: center; color: #fff;
+    flex: 0 0 auto;
+  }
+  .brand-mark svg { width: 26px; height: 26px; }
+  .brand-name { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 20px; line-height: 1.05; }
+  .brand-sub { display: block; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .links { display: flex; align-items: center; gap: 24px; }
+  .links a { text-decoration: none; font-size: 15px; color: var(--ink); opacity: .82; }
+  .links a:hover { opacity: 1; color: var(--crust-dark); }
+  .links a.btn { opacity: 1; color: #fff; font-size: 14px; }
+  .links a.btn:hover { color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; text-decoration: none;
+    font-weight: 600; font-size: 15px; letter-spacing: .01em;
+    background: var(--crust); color: #fff; border: 1px solid transparent;
+    transition: transform .15s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); background: var(--crust-dark); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--cream); }
+  .btn.wheat { background: var(--wheat); color: var(--char); }
+  .btn.wheat:hover { background: #c48f2c; }
+  .btn.small { padding: 10px 16px; font-size: 14px; }
+  .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+  .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 64px 0 44px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--crust-dark); font-weight: 700; margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.3rem); }
+  .hero h1 em { font-style: italic; color: var(--crust); }
+  .hero p.lead { font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: var(--muted); margin: 22px 0 28px; max-width: 34em; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rating-row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-top: 30px; font-size: 14px; color: var(--muted); }
+  .stars { color: var(--gold); letter-spacing: 2px; font-size: 15px; }
+  .rating-row strong { color: var(--ink); }
+
+  .photo-frame {
+    position: relative; border-radius: 28px; overflow: hidden;
+    background: linear-gradient(150deg, #f6e2bd 0%, #dfae6a 44%, #9b5a28 100%);
+    box-shadow: var(--shadow);
+    aspect-ratio: 4 / 4.4;
+    display: flex; align-items: flex-end;
+  }
+  .photo-frame.alt {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(145deg, #3b2a1d 0%, #6e4423 55%, #c58a43 100%);
+  }
+  .photo-caption {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(36, 26, 18, .8);
+    color: #f8eeda;
+    font-size: 12.5px;
+    letter-spacing: .04em;
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  }
+  .photo-caption span.tag { border: 1px solid rgba(248, 238, 218, .55); border-radius: 999px; padding: 3px 10px; white-space: nowrap; font-size: 11px; }
+  .photo-art { position: absolute; inset: 0; display: grid; place-items: center; opacity: .95; }
+  .photo-art svg { width: 64%; height: auto; }
+
+  /* ---------- Info strip ---------- */
+  .info-strip {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--cream-2);
+  }
+  .info-strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .info-cell { padding: 20px 22px; border-left: 1px solid var(--line); }
+  .info-cell:first-child { border-left: 0; padding-left: 0; }
+  .info-cell .k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .info-cell .v { font-weight: 600; font-size: 15px; }
+  .info-cell .v small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 78px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+  .sec-head p { margin: 10px 0 0; color: var(--muted); max-width: 36em; }
+  .label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--crust-dark); font-weight: 700; margin-bottom: 10px; }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .dish {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 24px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 12px 28px -26px rgba(42, 31, 23, .55);
+  }
+  .dish .dish-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .dish h3 { font-size: 21px; }
+  .dish .badge { align-self: flex-start; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--crust-dark); border: 1px solid #e3c3a4; background: #fbf1e3; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .dish p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .menu-note { margin-top: 26px; font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- Oven / timing ---------- */
+  .oven { background: var(--char); color: #f6ecdd; }
+  .oven .label { color: #e7b47c; }
+  .oven .sec-head p { color: #c9beae; }
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius); padding: 28px 26px;
+  }
+  .step .when { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 30px; color: #f0c47e; line-height: 1.1; }
+  .step h3 { font-size: 20px; margin: 8px 0 8px; }
+  .step p { margin: 0; font-size: 14.5px; color: #cdc0af; }
+  .oven-tip {
+    margin-top: 22px; padding: 18px 22px; border-radius: 16px;
+    border: 1px dashed rgba(255,255,255,.28); font-size: 14px; color: #d8cbb9;
+  }
+
+  /* ---------- Visit ---------- */
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .visit-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+  .visit-card h3 { font-size: 22px; margin-bottom: 14px; }
+  .hours-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .hours-table td { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .hours-table td:last-child { text-align: right; color: var(--crust-dark); white-space: nowrap; }
+  .hours-table tr.closed td:last-child { color: #a08d7a; }
+  .contact-list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .contact-list li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; }
+  .contact-list li:last-child { border-bottom: 0; }
+  .contact-list .ci { width: 22px; flex: 0 0 auto; color: var(--crust); }
+  .contact-list .ci svg { width: 17px; height: 17px; margin-top: 4px; }
+  .contact-list a { color: var(--crust-dark); text-decoration: none; }
+  .contact-list a:hover { text-decoration: underline; }
+  .map-box {
+    margin-top: 22px; border-radius: 18px; border: 1px dashed #cbb694;
+    background:
+      linear-gradient(90deg, rgba(165, 90, 37, .08) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(0deg, rgba(165, 90, 37, .08) 1px, transparent 1px) 0 0 / 36px 36px,
+      #fbf4e6;
+    height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    text-align: center; font-size: 13px; color: var(--muted); padding: 18px;
+  }
+  .pin { width: 34px; height: 34px; border-radius: 50% 50% 50% 0; background: var(--crust); transform: rotate(-45deg); display: grid; place-items: center; }
+  .pin::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--cream); }
+
+  /* ---------- Wholesale ---------- */
+  .whole { background: var(--cream-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .whole-grid { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
+  .whole-grid p { margin: 8px 0 0; color: var(--muted); max-width: 40em; }
+  .whole-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ---------- Story ---------- */
+  .story-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 44px; align-items: center; }
+  .story-copy p { color: var(--muted); margin: 0 0 16px; font-size: 16px; }
+  .story-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
+  .fact { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .fact b { display: block; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 25px; line-height: 1.1; }
+  .fact span { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- Footer ---------- */
+  footer.site { background: var(--cream-2); border-top: 1px solid var(--line); padding: 44px 0 36px; font-size: 13.5px; color: var(--muted); }
+  .foot-grid { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+  .foot-brand { max-width: 360px; }
+  .foot-brand .brand-name { font-size: 20px; }
+  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .foot-links a { text-decoration: none; color: var(--ink); }
+  .foot-links a:hover { color: var(--crust-dark); }
+  .legal { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .visit-grid, .story-grid { grid-template-columns: 1fr; }
+    .photo-frame { aspect-ratio: 16 / 10; }
+    .menu-grid, .timeline { grid-template-columns: 1fr 1fr; }
+    .info-strip .wrap { grid-template-columns: 1fr 1fr; }
+    .info-cell { border-left: 0; padding-left: 0; }
+    .info-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 720px) {
+    .links { position: absolute; top: 76px; left: 0; right: 0; background: var(--cream); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 22px 16px; display: none; }
+    .links.open { display: flex; }
+    .links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .nav-toggle { display: block; }
+    .menu-grid, .timeline, .story-facts { grid-template-columns: 1fr; }
+    .hero { padding-top: 40px; }
+    section { padding: 56px 0; }
+    .visit-card { padding: 24px 18px; }
+    .hours-table td:last-child { white-space: normal; padding-left: 12px; }
+    .photo-frame { aspect-ratio: 4 / 3; }
+    .photo-art { bottom: 92px; }
+    .photo-art svg { width: 46%; }
+    .photo-caption { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 16px; font-size: 11.5px; line-height: 1.4; }
+    .brand-name { font-size: 15.5px; }
+    .brand-sub { display: none; }
+    .brand-mark { width: 36px; height: 36px; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav { height: 60px; }
+    .links { top: 60px; }
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <strong>Free homepage preview</strong> made for Margaret River Woodfired Bread · concept only, not an official site yet
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Margaret River Woodfired Bread home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 13.5C5 8.5 9 5.5 12.5 5.5c3.5 0 6 2.6 6 6 0 3.5-2.6 6-6.5 6-4 0-7.4-1.4-8.5-4Z" fill="#fff"/><path d="M7.6 8.6l1.8 3.4M11.6 6.8l1 4.2M15.7 7.6l-.6 4.2" stroke="#a55a25" stroke-width="1.5" stroke-linecap="round"/><path d="M19 17.5c1.2-.4 2.2-1.2 2.8-2.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">Margaret River Woodfired Bread</span>
+        <span class="brand-sub">Margaret River · Western Australia</span>
+      </span>
+    </a>
+    <nav class="links" id="navlinks" aria-label="Main">
+      <a href="#breads">What We Bake</a>
+      <a href="#oven">From the Oven</a>
+      <a href="#visit">Visit</a>
+      <a href="#story">Our Story</a>
+      <a class="btn small" href="tel:+61897587979">Call the bakery</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Boodjidup Road · Margaret River</div>
+        <h1>Woodfired sourdough, <em>baked the old way.</em></h1>
+        <p class="lead">Margaret River Woodfired Bread makes traditionally cultured sourdough loaves with certified organic ingredients, baked in woodfired ovens and sold at the bakery door on Boodjidup Road, Monday to Saturday.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#visit">Find the bakery door →</a>
+          <a class="btn ghost" href="#breads">See what we bake</a>
+          <a class="btn ghost" href="tel:+61897587979">Call (08) 9758 7979</a>
+        </div>
+        <div class="rating-row">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> <strong>4.8</strong> · 214 Google reviews</span>
+          <span><strong>Hot bread</strong> from the ovens from 3pm</span>
+          <span><strong>Saturday</strong> at the Farmers Market</span>
+        </div>
+      </div>
+
+      <div class="photo-frame" role="img" aria-label="Photo placeholder — add a real photo of a woodfired sourdough loaf">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 420" fill="none">
+            <circle cx="210" cy="210" r="168" fill="#fff" fill-opacity=".14"/>
+            <circle cx="210" cy="210" r="128" fill="#fff" fill-opacity=".1"/>
+            <path d="M84 236c8-62 58-104 124-104 68 0 120 46 120 106 0 58-52 100-124 100-74 0-126-42-120-102Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M126 168c18 22 34 36 48 46M168 132c14 26 30 44 50 58M220 118c6 30 18 52 38 70M272 130c-2 30-10 54-28 76" stroke="#a55a25" stroke-width="9" stroke-linecap="round" stroke-opacity=".85"/>
+            <path d="M60 352h300" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-opacity=".45"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — drop in a shot of the woodfired oven or a fresh fruit loaf</span><span class="tag">Replace before launch</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="wrap">
+      <div class="info-cell"><div class="k">Bakery door</div><div class="v">2/31 Boodjidup Rd <small>cnr Burton Rd, Margaret River WA 6285</small></div></div>
+      <div class="info-cell"><div class="k">Hours</div><div class="v">Tue–Sat 8am–6pm <small>Mon 3–6pm · Sun closed</small></div></div>
+      <div class="info-cell"><div class="k">Phone</div><div class="v"><a href="tel:+61897587979" style="text-decoration:none">(08) 9758 7979</a></div></div>
+      <div class="info-cell"><div class="k">Fresh bake</div><div class="v">From about 3pm <small>Hot loaves straight from the ovens</small></div></div>
+    </div>
+  </div>
+
+  <!-- WHAT WE BAKE -->
+  <section id="breads">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">From the woodfired ovens</div>
+          <h2>What we bake</h2>
+          <p>Simple, honest bread: a traditional sourdough culture, certified organic ingredients, and woodfired ovens. The range changes with the day — here is what regulars come back for.</p>
+        </div>
+        <a class="btn" href="tel:+61897587979">Call to check today's bake →</a>
+      </div>
+
+      <div class="menu-grid">
+        <article class="dish">
+          <div class="dish-top"><h3>Sourdough loaves</h3></div>
+          <span class="badge">Baked daily</span>
+          <p>White wheat, wholemeal, seeded and rye — long-fermented with our sourdough culture and baked in the woodfired oven. Crisp crust, soft crumb.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Fruit loaf</h3></div>
+          <span class="badge">Regulars' favourite</span>
+          <p>Packed full of dried fruit — dates, figs and sultanas — baked as a loaf and sliced at the counter. Worth waiting for the afternoon bake.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Soft rolls</h3></div>
+          <span class="badge">Sells out fast</span>
+          <p>Soft, floury rolls from the same woodfired ovens — a family staple, and usually the first thing to go.</p>
+        </article>
+      </div>
+
+      <p class="menu-note">Bread is kept behind the counter — just ask us what is in the oven. The loaves on the shelf change day to day; give us a ring on (08) 9758 7979 if you want to know what is baking today.</p>
+    </div>
+  </section>
+
+  <!-- FRESH FROM THE OVEN -->
+  <section id="oven" class="oven">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">Timing it right</div>
+          <h2>Fresh from the oven</h2>
+          <p>Each afternoon the ovens are loaded, and the smell of woodsmoke and hot bread settles over Boodjidup Road. Locals know to come when the bread comes out.</p>
+        </div>
+        <a class="btn wheat" href="https://maps.google.com/?cid=15345516254732898464" target="_blank" rel="noopener">Directions →</a>
+      </div>
+
+      <div class="timeline">
+        <div class="step">
+          <div class="when">Morning</div>
+          <h3>Yesterday's bake</h3>
+          <p>The bread on the shelf in the morning is from the previous day's bake — still lovely, and a few minutes in a hot oven brings the crust right back.</p>
+        </div>
+        <div class="step">
+          <div class="when">~3pm</div>
+          <h3>Today's loaves</h3>
+          <p>The first hot loaves come out of the woodfired ovens from about 3pm — sourdough, rye and soft rolls, straight from the fire.</p>
+        </div>
+        <div class="step">
+          <div class="when">~4pm</div>
+          <h3>Fruit loaves</h3>
+          <p>The fruit loaves follow a little later, around 4pm — the ones people drive out of town for.</p>
+        </div>
+      </div>
+
+      <div class="oven-tip">
+        Coming from further afield? Call <a href="tel:+61897587979" style="color:#f0c47e;text-decoration:none">(08) 9758 7979</a> first — the most popular loaves and the soft rolls can sell out quickly. Bread is takeaway, sold at the counter.
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">Come see us</div>
+          <h2>Find us on Boodjidup Road</h2>
+          <p>The bakery door sits on the corner of Boodjidup Road and Burton Road, a few minutes from Margaret River town — and we are at the Farmers Market every Saturday morning.</p>
+        </div>
+        <a class="btn" href="https://maps.google.com/?cid=15345516254732898464" target="_blank" rel="noopener">Open in Google Maps →</a>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>Opening hours</h3>
+          <table class="hours-table">
+            <tr><td>Monday</td><td>3:00 PM – 6:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>8:00 AM – 6:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>8:00 AM – 6:00 PM</td></tr>
+            <tr><td>Thursday</td><td>8:00 AM – 6:00 PM</td></tr>
+            <tr><td>Friday</td><td>8:00 AM – 6:00 PM</td></tr>
+            <tr><td>Saturday</td><td>8:00 AM – 6:00 PM</td></tr>
+            <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+          </table>
+          <p style="font-size:12.5px;color:#8c7a68;margin:14px 0 0">Hours from the bakery's Google Maps listing (December 2026). Holiday hours may differ — call ahead.</p>
+
+          <h3 style="margin-top:28px">At the Farmers Market</h3>
+          <p style="margin:0;font-size:14.5px;color:var(--muted)">Every Saturday morning, 7:30–11:30am, at the Margaret River Education Campus, Lot 272 Bussell Highway, Margaret River. Find us every Saturday, all year round.</p>
+        </div>
+
+        <div class="visit-card" id="contact">
+          <h3>Contact &amp; directions</h3>
+          <ul class="contact-list">
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span>Unit 2/31 Boodjidup Road (cnr Burton Rd), Margaret River WA 6285</span></li>
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><a href="tel:+61897587979">(08) 9758 7979</a></li>
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:margaretriverwoodfiredbread@gmail.com">margaretriverwoodfiredbread@gmail.com</a></li>
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h2V5h-2.5A3.5 3.5 0 0 0 10 8.5V11H8v3h2v6h3v-6h2.2l.5-3H13V9a1 1 0 0 1 1-1Z"/></svg></span><a href="https://www.facebook.com/margaretriverwoodfiredbread/" target="_blank" rel="noopener">Facebook — Margaret River Woodfired Bread</a></li>
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></span><span>Takeaway only — bread is sold at the counter</span></li>
+          </ul>
+          <div class="map-box">
+            <div class="pin" aria-hidden="true"></div>
+            <div>Map placeholder — embed a Google Map here before launch</div>
+            <a class="btn ghost small" href="https://maps.google.com/?cid=15345516254732898464" target="_blank" rel="noopener">Open in Google Maps →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHOLESALE -->
+  <section class="whole" id="wholesale">
+    <div class="wrap whole-grid">
+      <div>
+        <div class="label">Cafés, restaurants &amp; stockists</div>
+        <h2 style="font-size:clamp(1.8rem,3vw,2.5rem)">Wholesale enquiries welcome</h2>
+        <p>Looking for woodfired sourdough for your café, restaurant or store? We bake for wholesale customers too — get in touch and let's talk about what you need.</p>
+      </div>
+      <div class="whole-cta">
+        <a class="btn" href="mailto:margaretriverwoodfiredbread@gmail.com?subject=Wholesale%20enquiry">Email a wholesale enquiry</a>
+        <a class="btn ghost" href="tel:+61897587979">Call (08) 9758 7979</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="wrap story-grid">
+      <div class="photo-frame alt" role="img" aria-label="Photo placeholder — add a real photo of the woodfired oven">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 300" fill="none">
+            <rect x="64" y="70" width="292" height="190" rx="14" fill="#fff" fill-opacity=".12"/>
+            <path d="M120 250v-90a90 90 0 0 1 180 0v90h-44v-80a46 46 0 0 0-92 0v80Z" fill="#fff" fill-opacity=".9"/>
+            <path d="M176 240c0-24 14-34 34-34s34 10 34 34v10h-68Z" fill="#c58a43"/>
+            <path d="M196 178c4-10 12-14 12-24M216 176c4-10 12-14 12-24" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-opacity=".7"/>
+            <circle cx="210" cy="58" r="22" fill="#fff" fill-opacity=".4"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — the woodfired oven and the bakery door go here</span><span class="tag">Replace before launch</span></div>
+      </div>
+      <div class="story-copy">
+        <div class="label" style="margin-bottom:10px">Our story</div>
+        <h2 style="font-size:clamp(2rem,3.4vw,2.9rem);margin-bottom:18px">Traditionally cultured, woodfired, local</h2>
+        <p>Margaret River Woodfired Bread is part of Margaret River/Yallingup Woodfired Bread — a small family bakery run by Marion and Gottard Bauer together with Cherie and Santana Thorburn.</p>
+        <p>Every loaf starts with a traditional sourdough culture and certified organic ingredients, then goes into woodfired ovens. Bread is sold at the bakery door on Boodjidup Road from Monday to Saturday, and at the Margaret River Farmers Market on Saturday mornings.</p>
+        <div class="story-facts">
+          <div class="fact"><b>4.8★</b><span>from 214 Google reviews</span></div>
+          <div class="fact"><b>~3pm</b><span>hot loaves from the ovens</span></div>
+          <div class="fact"><b>Mon–Sat</b><span>bakery door on Boodjidup Rd</span></div>
+          <div class="fact"><b>Saturdays</b><span>at the Farmers Market</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-name">Margaret River Woodfired Bread</div>
+        <p style="margin:10px 0 0">Unit 2/31 Boodjidup Road (cnr Burton Rd), Margaret River WA 6285<br>(08) 9758 7979 · <a href="mailto:margaretriverwoodfiredbread@gmail.com" style="color:inherit">margaretriverwoodfiredbread@gmail.com</a></p>
+      </div>
+      <div class="foot-links">
+        <a href="#breads">What We Bake</a>
+        <a href="#oven">From the Oven</a>
+        <a href="#visit">Visit</a>
+        <a href="#story">Our Story</a>
+      </div>
+    </div>
+    <div class="legal">
+      This is a free concept homepage preview made for Margaret River Woodfired Bread — it is not an official website, and no affiliation is implied. Business details (address, phone, hours, rating, bread range and market times) were taken from the bakery's public Google Maps listing, Margaret River region and Margaret River Farmers Market listings, the Margaret River Chamber of Commerce listing and public reviews in December 2026. Photos are intentionally left as placeholders. © 2026
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.getElementById('navToggle');
+    var l = document.getElementById('navlinks');
+    if (!t || !l) return;
+    t.addEventListener('click', function () {
+      var open = l.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    l.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { l.classList.remove('open'); });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milltown Coffee Co. — Spartanburg, SC | European-Style Café, Crêpes &amp; Coffee</title>
+<meta name="description" content="Milltown Coffee Co. on East Main Street in Spartanburg, SC — an intimate, European-inspired café serving scratch-made crêpes, pressed croissants, NYC bagels and espresso with locally roasted New Standard coffee.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232f5d4a'/%3E%3Cpath d='M17 26h22v11a11 11 0 0 1-11 11h0a11 11 0 0 1-11-11V26Z' fill='%23f7f1e6'/%3E%3Cpath d='M39 29h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23f7f1e6' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --cream: #f7f1e6;
+    --cream-2: #efe5d3;
+    --ink: #1f2a24;
+    --muted: #5f6b62;
+    --accent: #2f5d4a;
+    --accent-dark: #224536;
+    --caramel: #b06a3b;
+    --caramel-dark: #8b4f27;
+    --gold: #c8912f;
+    --line: #ddd0bb;
+    --white: #fffdf9;
+    --shadow: 0 22px 48px -26px rgba(31, 42, 36, .5);
+    --radius: 22px;
+    --max: 1140px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    margin: 0;
+  }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+
+  .preview-bar {
+    background: var(--ink);
+    color: #f3ead9;
+    font-size: 13px;
+    letter-spacing: .02em;
+    padding: 9px 18px;
+    text-align: center;
+  }
+  .preview-bar strong { color: #f0c98a; font-weight: 600; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(247, 241, 230, .93);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px; gap: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--accent);
+    display: grid; place-items: center; color: #fff;
+    flex: 0 0 auto;
+  }
+  .brand-mark svg { width: 24px; height: 24px; }
+  .brand-name { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 21px; line-height: 1.05; }
+  .brand-sub { display: block; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .links { display: flex; align-items: center; gap: 26px; }
+  .links a { text-decoration: none; font-size: 15px; color: var(--ink); opacity: .82; }
+  .links a:hover { opacity: 1; color: var(--accent-dark); }
+  .links a.btn { opacity: 1; color: #fff; font-size: 14px; }
+  .links a.btn:hover { color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; text-decoration: none;
+    font-weight: 600; font-size: 15px; letter-spacing: .01em;
+    background: var(--accent); color: #fff; border: 1px solid transparent;
+    transition: transform .15s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); background: var(--accent-dark); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--cream); }
+  .btn.caramel { background: var(--caramel); }
+  .btn.caramel:hover { background: var(--caramel-dark); }
+  .btn.small { padding: 10px 16px; font-size: 14px; }
+  .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+  .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 64px 0 44px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent-dark); font-weight: 700; margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.3rem); }
+  .hero h1 em { font-style: italic; color: var(--caramel); }
+  .hero p.lead { font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: var(--muted); margin: 22px 0 28px; max-width: 34em; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rating-row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-top: 30px; font-size: 14px; color: var(--muted); }
+  .stars { color: var(--gold); letter-spacing: 2px; font-size: 15px; }
+  .rating-row strong { color: var(--ink); }
+
+  .photo-frame {
+    position: relative; border-radius: 28px; overflow: hidden;
+    background: linear-gradient(150deg, #dbe4d4 0%, #9fb59c 42%, #2f5d4a 100%);
+    box-shadow: var(--shadow);
+    aspect-ratio: 4 / 4.4;
+    display: flex; align-items: flex-end;
+  }
+  .photo-frame.alt {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(145deg, #f3d9bf 0%, #d9a77c 52%, #9a5c31 100%);
+  }
+  .photo-caption {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(31, 42, 36, .78);
+    color: #f8eeda;
+    font-size: 12.5px;
+    letter-spacing: .04em;
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  }
+  .photo-caption span.tag { border: 1px solid rgba(248, 238, 218, .55); border-radius: 999px; padding: 3px 10px; white-space: nowrap; font-size: 11px; }
+  .photo-art { position: absolute; inset: 0; display: grid; place-items: center; opacity: .94; }
+  .photo-art svg { width: 62%; height: auto; }
+
+  /* ---------- Info strip ---------- */
+  .info-strip {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--cream-2);
+  }
+  .info-strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .info-cell { padding: 20px 22px; border-left: 1px solid var(--line); }
+  .info-cell:first-child { border-left: 0; padding-left: 0; }
+  .info-cell .k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .info-cell .v { font-weight: 600; font-size: 15px; }
+  .info-cell .v small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 78px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+  .sec-head p { margin: 10px 0 0; color: var(--muted); max-width: 36em; }
+  .label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-dark); font-weight: 700; margin-bottom: 10px; }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .dish {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 24px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 12px 28px -26px rgba(31, 42, 36, .55);
+  }
+  .dish .dish-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .dish h3 { font-size: 21px; }
+  .dish .price { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 20px; color: var(--accent-dark); white-space: nowrap; }
+  .dish .badge { align-self: flex-start; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--caramel-dark); border: 1px solid #e3c3a4; background: #fbf1e3; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .dish p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+  .menu-lists { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; margin-top: 46px; }
+  .menu-list h4 { margin: 0 0 12px; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  .menu-list h4::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .menu-list ul { list-style: none; margin: 0; padding: 0; }
+  .menu-list li { padding: 6px 0; font-size: 14px; border-bottom: 1px dashed #e3d6c0; color: #3b473f; display: flex; justify-content: space-between; gap: 8px; }
+  .menu-list li .p { color: var(--accent-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .menu-note { margin-top: 26px; font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- Visit ---------- */
+  .visit { background: #1f2a24; color: #f6ecdd; }
+  .visit .label { color: #e7b47c; }
+  .visit .sec-head p { color: #c9beae; }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .visit-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius); padding: 30px; }
+  .visit-card h3 { font-size: 22px; margin-bottom: 14px; }
+  .hours-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .hours-table td { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .hours-table td:last-child { text-align: right; color: #f0d6b6; white-space: nowrap; }
+  .hours-table tr.closed td:last-child { color: #b99c85; }
+  .contact-list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .contact-list li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; gap: 12px; }
+  .contact-list li:last-child { border-bottom: 0; }
+  .contact-list .ci { width: 22px; flex: 0 0 auto; color: #e7b47c; }
+  .contact-list .ci svg { width: 17px; height: 17px; margin-top: 4px; }
+  .contact-list a { color: #ffd9ae; text-decoration: none; }
+  .contact-list a:hover { text-decoration: underline; }
+  .map-box {
+    margin-top: 22px; border-radius: 18px; border: 1px dashed rgba(255,255,255,.3);
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(0deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 36px 36px,
+      rgba(255,255,255,.04);
+    height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    text-align: center; font-size: 13px; color: #c8b7a5; padding: 18px;
+  }
+  .pin { width: 34px; height: 34px; border-radius: 50% 50% 50% 0; background: var(--caramel); transform: rotate(-45deg); display: grid; place-items: center; }
+  .pin::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #1f2a24; }
+  .visit .btn.ghost { color: #f6ecdd; border-color: rgba(255,255,255,.5); }
+  .visit .btn.ghost:hover { background: #f6ecdd; color: #1f2a24; }
+
+  /* ---------- Story ---------- */
+  .story-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 44px; align-items: center; }
+  .story-copy p { color: var(--muted); margin: 0 0 16px; font-size: 16px; }
+  .story-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
+  .fact { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .fact b { display: block; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 25px; line-height: 1.1; }
+  .fact span { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- Footer ---------- */
+  footer.site { background: var(--cream-2); border-top: 1px solid var(--line); padding: 44px 0 36px; font-size: 13.5px; color: var(--muted); }
+  .foot-grid { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+  .foot-brand { max-width: 330px; }
+  .foot-brand .brand-name { font-size: 20px; }
+  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .foot-links a { text-decoration: none; color: var(--ink); }
+  .foot-links a:hover { color: var(--accent-dark); }
+  .legal { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+
+  @media (max-width: 1040px) {
+    .menu-lists { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 960px) {
+    .hero-grid, .visit-grid, .story-grid { grid-template-columns: 1fr; }
+    .photo-frame { aspect-ratio: 16 / 10; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .info-strip .wrap { grid-template-columns: 1fr 1fr; }
+    .info-cell { border-left: 0; padding-left: 0; }
+    .info-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 720px) {
+    .links { position: absolute; top: 72px; left: 0; right: 0; background: var(--cream); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 22px 16px; display: none; }
+    .links.open { display: flex; }
+    .links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .nav-toggle { display: block; }
+    .menu-grid, .menu-lists, .story-facts { grid-template-columns: 1fr; }
+    .menu-lists { gap: 22px; }
+    .hero { padding-top: 40px; }
+    section { padding: 56px 0; }
+    .visit-card { padding: 24px 18px; }
+    .hours-table td:last-child { white-space: normal; padding-left: 12px; }
+    .photo-frame { aspect-ratio: 4 / 3; }
+    .photo-art { bottom: 88px; }
+    .photo-art svg { width: 46%; }
+    .photo-caption { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 16px; font-size: 11.5px; line-height: 1.4; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <strong>Free homepage preview</strong> made for Milltown Coffee Co. · concept only, not an official site yet
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Milltown Coffee Co. home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 8h12v5a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6V8Z" fill="#fff"/><path d="M16 10h2.2a2.8 2.8 0 0 1 0 5.6H16" stroke="#fff" stroke-width="1.8"/><path d="M8 4c0 1.3 1.2 1.5 1.2 2.6M11.6 4c0 1.3 1.2 1.5 1.2 2.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">Milltown Coffee Co.</span>
+        <span class="brand-sub">Spartanburg, SC</span>
+      </span>
+    </a>
+    <nav class="links" id="navlinks" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit</a>
+      <a href="#story">Our Story</a>
+      <a href="#contact">Contact</a>
+      <a class="btn small" href="https://order.online/store/-36972467" target="_blank" rel="noopener">Order Online</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">East Spartanburg · W Square</div>
+        <h1>A new standard in cafés, <em>on East Main.</em></h1>
+        <p class="lead">Milltown Coffee Co. is an intimate, European-inspired café serving scratch-made crêpes, pressed croissants, NYC bagels and espresso drinks — brewed with locally roasted New Standard coffee.</p>
+        <div class="hero-cta">
+          <a class="btn" href="https://order.online/store/-36972467" target="_blank" rel="noopener">Order Online →</a>
+          <a class="btn ghost" href="#menu">See the Menu</a>
+          <a class="btn ghost" href="tel:+18642850644">Call (864) 285‑0644</a>
+        </div>
+        <div class="rating-row">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> <strong>4.8</strong> · 230 Google reviews</span>
+          <span><strong>Dine‑in</strong> · pickup · online ordering</span>
+          <span><strong>Dog‑friendly</strong> patio</span>
+        </div>
+      </div>
+
+      <div class="photo-frame" role="img" aria-label="Photo placeholder — add a real photo of Milltown Coffee Co.">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 420" fill="none">
+            <circle cx="210" cy="210" r="168" fill="#fff" fill-opacity=".14"/>
+            <circle cx="210" cy="210" r="124" fill="#fff" fill-opacity=".12"/>
+            <path d="M120 196h146v54a60 60 0 0 1-60 60h-26a60 60 0 0 1-60-60v-54Z" fill="#fff" fill-opacity=".93"/>
+            <path d="M266 212h26a29 29 0 0 1 0 58h-26" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+            <path d="M158 152c0 18 15 20 15 36M197 144c0 18 15 20 15 36M236 152c0 18 15 20 15 36" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-opacity=".85"/>
+            <path d="M98 340h224" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-opacity=".5"/>
+            <path d="M252 318c22-4 44-16 58-32-30 4-52 16-66 34" fill="#fff" fill-opacity=".55"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — drop in a shot of your dining room or a signature crêpe</span><span class="tag">Replace before launch</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="wrap">
+      <div class="info-cell"><div class="k">Address</div><div class="v">2601 E Main St, Ste 1 <small>Spartanburg, SC 29307</small></div></div>
+      <div class="info-cell"><div class="k">Hours</div><div class="v">Tue–Fri 7:30a–2p <small>Sat–Sun 9a–3:30p · Mon closed</small></div></div>
+      <div class="info-cell"><div class="k">Phone</div><div class="v"><a href="tel:+18642850644" style="text-decoration:none">(864) 285‑0644</a></div></div>
+      <div class="info-cell"><div class="k">Order</div><div class="v"><a href="https://order.online/store/-36972467" target="_blank" rel="noopener" style="text-decoration:none">Order online</a></div></div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">From the café</div>
+          <h2>What people come back for</h2>
+          <p>Scratch-made crêpes, pressed croissants, NYC bagels and espresso drinks — every item below is from the café's own ordering menu.</p>
+        </div>
+        <a class="btn" href="https://order.online/store/-36972467" target="_blank" rel="noopener">Full menu &amp; order online →</a>
+      </div>
+
+      <div class="menu-grid">
+        <article class="dish">
+          <div class="dish-top"><h3>Strawberries and Crème Crêpes</h3><span class="price">$8.50</span></div>
+          <span class="badge">Crêpes</span>
+          <p>Two rolled crêpes filled with lightly sweetened cream cheese and served with house strawberry compote and whipped cream.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Smoked Salmon Crêpe</h3><span class="price">$12.00</span></div>
+          <span class="badge">Crêpes</span>
+          <p>Our Eastern European crêpe with cold-smoked salmon, cream cheese, fresh greens, tomatoes, red onions and a balsamic drizzle.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Breakfast “Burrito” Crêpe</h3><span class="price">$9.00</span></div>
+          <span class="badge">Breakfast</span>
+          <p>Two scrambled eggs, sausage, cheddar, picante sauce — topped with more picante, diced tomatoes and goat cheese.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Croque' Madame'</h3><span class="price">$11.00</span></div>
+          <span class="badge">Warm sandwich</span>
+          <p>Open-faced sandwich with warm ham and melted Swiss, topped with a sunny egg and velouté (similar to brown gravy).</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Pressed Croissant</h3><span class="price">$6.50</span></div>
+          <span class="badge">Most ordered</span>
+          <p>Ham, egg and cheddar (or sausage / turkey) on a fresh croissant, pressed like a panini.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Iced Pink Lady Latte</h3><span class="price">$6.25</span></div>
+          <span class="badge">Specialty latte</span>
+          <p>A vanilla and white chocolate latte with strawberry foam on top. Served iced only.</p>
+        </article>
+      </div>
+
+      <div class="menu-lists">
+        <div class="menu-list">
+          <h4>Crêpes</h4>
+          <ul>
+            <li><span>Sweet Crêpes</span><span class="p">$5.50</span></li>
+            <li><span>Berried Nanners</span><span class="p">$8.00</span></li>
+            <li><span>Ham &amp; Swiss Crêpe</span><span class="p">$8.00</span></li>
+            <li><span>Crêpe Madame</span><span class="p">$11.00</span></li>
+            <li><span>Strawberries &amp; Crème Crêpes</span><span class="p">$8.50</span></li>
+            <li><span>Breakfast “Burrito” Crêpe</span><span class="p">$9.00</span></li>
+            <li><span>Smoked Salmon Crêpe</span><span class="p">$12.00</span></li>
+          </ul>
+        </div>
+        <div class="menu-list">
+          <h4>Croissants &amp; bagels</h4>
+          <ul>
+            <li><span>Egg &amp; Cheese Pressed Croissant</span><span class="p">$6.50</span></li>
+            <li><span>Sausage / Ham / Turkey Pressed Croissant</span><span class="p">$6.50</span></li>
+            <li><span>Smoked Salmon Croissant</span><span class="p">$12.00</span></li>
+            <li><span>Signature Ham and Swiss</span><span class="p">$8.50</span></li>
+            <li><span>Turkey and Swiss</span><span class="p">$8.50</span></li>
+            <li><span>This Side of Memphis</span><span class="p">$6.00</span></li>
+            <li><span>Egg &amp; Cheddar Bagel</span><span class="p">$5.50</span></li>
+            <li><span>Bagel with Cream Cheese</span><span class="p">$4.50</span></li>
+            <li><span>Smoked Salmon Bagel (Lox)</span><span class="p">$12.00</span></li>
+          </ul>
+        </div>
+        <div class="menu-list">
+          <h4>Toast, quiche &amp; salads</h4>
+          <ul>
+            <li><span>Goat Cheese &amp; Tomato Avocado Toast</span><span class="p">$7.00</span></li>
+            <li><span>Smoked Salmon Avocado Toast</span><span class="p">$9.00</span></li>
+            <li><span>Spinach Bacon Quiche</span><span class="p">$8.50</span></li>
+            <li><span>Strawberry Fields Salad</span><span class="p">$12.00</span></li>
+          </ul>
+        </div>
+        <div class="menu-list">
+          <h4>Coffee &amp; espresso</h4>
+          <ul>
+            <li><span>Traditional Americano</span><span class="p">$3.75</span></li>
+            <li><span>“American Style” Americano</span><span class="p">$5.75</span></li>
+            <li><span>Cappuccino</span><span class="p">$5.00</span></li>
+            <li><span>Cortado</span><span class="p">$4.75</span></li>
+            <li><span>Cubano</span><span class="p">$4.00</span></li>
+            <li><span>Double Shot Espresso</span><span class="p">$3.75</span></li>
+            <li><span>Traditional Macchiato</span><span class="p">$5.00</span></li>
+            <li><span>Latte</span><span class="p">$4.90</span></li>
+            <li><span>Brewed Coffee (medium / dark)</span><span class="p">$4.00</span></li>
+            <li><span>Cold Brew</span><span class="p">$5.00</span></li>
+          </ul>
+        </div>
+        <div class="menu-list">
+          <h4>Specialty lattes &amp; chai</h4>
+          <ul>
+            <li><span>Almond Joy Latte</span><span class="p">$6.25</span></li>
+            <li><span>Brown Sugar Cinnamon Latte</span><span class="p">$6.50</span></li>
+            <li><span>Honey Hive Latte</span><span class="p">$6.50</span></li>
+            <li><span>How's The Werther Latte</span><span class="p">$6.25</span></li>
+            <li><span>Iced Pink Lady Latte</span><span class="p">$6.25</span></li>
+            <li><span>Let's Raise a Toast Latte</span><span class="p">$6.25</span></li>
+            <li><span>Matcha Latte</span><span class="p">$5.25</span></li>
+            <li><span>Spiced Chai Latte</span><span class="p">$5.50</span></li>
+            <li><span>Vietnamese Iced Coffee</span><span class="p">$6.00</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="menu-note">Menu items, descriptions and prices come from Milltown Coffee Co.'s online ordering menu (December 2026). Prices and availability may change — the ordering page always has the latest.</p>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit" class="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">Come see us</div>
+          <h2>Find us at W Square on East Main</h2>
+          <p>A peaceful, European-style café on the east side of Spartanburg — with a private, shady patio out back.</p>
+        </div>
+        <a class="btn caramel" href="https://order.online/store/-36972467" target="_blank" rel="noopener">Start your order →</a>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>Hours</h3>
+          <table class="hours-table">
+            <tr class="closed"><td>Monday</td><td>Closed</td></tr>
+            <tr><td>Tuesday</td><td>7:30 AM – 2:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>7:30 AM – 2:00 PM</td></tr>
+            <tr><td>Thursday</td><td>7:30 AM – 2:00 PM</td></tr>
+            <tr><td>Friday</td><td>7:30 AM – 2:00 PM</td></tr>
+            <tr><td>Saturday</td><td>9:00 AM – 3:30 PM</td></tr>
+            <tr><td>Sunday</td><td>9:00 AM – 3:30 PM</td></tr>
+          </table>
+          <p style="font-size:12.5px;color:#b9a794;margin:14px 0 0">Hours from the café's Google Maps listing (Dec 2026). Holiday hours may differ — call ahead.</p>
+        </div>
+
+        <div class="visit-card" id="contact">
+          <h3>Contact &amp; directions</h3>
+          <ul class="contact-list">
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span>2601 E Main St, Ste 1, Spartanburg, SC 29307</span></li>
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><a href="tel:+18642850644">(864) 285‑0644</a></li>
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:reddoorhospitalitysc@gmail.com">reddoorhospitalitysc@gmail.com</a></li>
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></span><a href="https://order.online/store/-36972467" target="_blank" rel="noopener">Order online for pickup</a></li>
+            <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h2V5h-2.5A3.5 3.5 0 0 0 10 8.5V11H8v3h2v6h3v-6h2.2l.5-3H13V9a1 1 0 0 1 1-1Z"/></svg></span><a href="https://www.facebook.com/people/Milltown-Coffee-Co/100090852912469/" target="_blank" rel="noopener">Facebook — Milltown Coffee Co.</a></li>
+          </ul>
+          <div class="map-box">
+            <div class="pin" aria-hidden="true"></div>
+            <div>Map placeholder — embed a Google Map here before launch</div>
+            <a class="btn ghost small" href="https://maps.google.com/?cid=13586472525400910285" target="_blank" rel="noopener">Open in Google Maps →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="wrap story-grid">
+      <div class="photo-frame alt" role="img" aria-label="Photo placeholder — add a real photo of the café patio">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 300" fill="none">
+            <rect x="74" y="126" width="272" height="132" rx="8" fill="#fff" fill-opacity=".9"/>
+            <path d="M58 126 210 52l152 74" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none" stroke-opacity=".9"/>
+            <rect x="120" y="166" width="70" height="92" rx="4" fill="#8b4f27"/>
+            <rect x="226" y="166" width="90" height="54" rx="4" fill="#8b4f27"/>
+            <path d="M271 166v54M226 193h90" stroke="#fff" stroke-width="5" stroke-opacity=".8"/>
+            <circle cx="352" cy="96" r="26" fill="#fff" fill-opacity=".55"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — patio / storefront shot goes here</span><span class="tag">Replace before launch</span></div>
+      </div>
+      <div class="story-copy">
+        <div class="label" style="margin-bottom:10px">Our story</div>
+        <h2 style="font-size:clamp(2rem,3.4vw,2.9rem);margin-bottom:18px">A New Standard in Cafés</h2>
+        <p>Milltown Coffee Co. is the Okun family's European-inspired café at W Square on East Main Street. Owners Mike and Deana Okun also run Burgers &amp; Bakery and The Hidden Bean — and they describe Milltown as “intimate, peaceful, and serving award-winning brunch, lunch and coffee.”</p>
+        <p>Espresso is brewed with locally roasted New Standard coffee, with imported teas, craft lemonades and latte flights alongside scratch-made crêpes, pressed croissants and NYC bagels. Out back is a leafy private patio that welcomes well-behaved, leashed dogs.</p>
+        <div class="story-facts">
+          <div class="fact"><b>4.8★</b><span>from 230 Google reviews</span></div>
+          <div class="fact"><b>2023</b><span>opened at W Square</span></div>
+          <div class="fact"><b>4,200+</b><span>Facebook followers</span></div>
+          <div class="fact"><b>Dogs welcome</b><span>private, shady patio</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-name">Milltown Coffee Co.</div>
+        <p style="margin:10px 0 0">2601 E Main St, Ste 1, Spartanburg, SC 29307<br>(864) 285‑0644 · <a href="mailto:reddoorhospitalitysc@gmail.com" style="color:inherit">reddoorhospitalitysc@gmail.com</a></p>
+      </div>
+      <div class="foot-links">
+        <a href="#menu">Menu</a>
+        <a href="#visit">Visit</a>
+        <a href="#story">Our Story</a>
+        <a href="https://order.online/store/-36972467" target="_blank" rel="noopener">Order Online</a>
+      </div>
+    </div>
+    <div class="legal">
+      This is a free concept homepage preview made for Milltown Coffee Co. — it is not an official website, and no affiliation is implied. Business details (address, phone, hours, rating, menu items and prices) were taken from the café's public Google Maps listing, Facebook page, news coverage and online ordering menu in December 2026. Photos are intentionally left as placeholders. © 2026
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.getElementById('navToggle');
+    var l = document.getElementById('navlinks');
+    if (!t || !l) return;
+    t.addEventListener('click', function () {
+      var open = l.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    l.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { l.classList.remove('open'); });
+    });
+  })();
+</script>
+</body>
+</html>

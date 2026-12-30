@@ -11,6 +11,9 @@ Public one-page studio site and sample previews for **Hookdabal**.
 | `index.html` | Hookdabal studio landing page (English, one page, self-contained CSS + inline SVG — no external resources) |
 | `demos/white-story-cafe/` | Sample one-page preview for White Story Cafe (Wake Forest, NC) + screenshots |
 | `demos/the-rose-barn/` | Sample one-page preview for The Rose Barn (Ocala, FL) + screenshots |
+| `demos/milltown-coffee-co/` | Sample one-page preview for Milltown Coffee Co. (Spartanburg, SC) + screenshots |
+| `demos/margaret-river-woodfired-bread/` | Sample one-page preview for Margaret River Woodfired Bread (Margaret River, WA, Australia) + screenshots |
+| `demos/the-bean-box/` | Sample one-page preview for The Bean Box (Hay-on-Wye, Wales, UK) + screenshots |
 | `assets/screenshots/` | Screenshots used on the landing page |
 
 ## Notes
