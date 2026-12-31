@@ -14,6 +14,7 @@ Public one-page studio site and sample previews for **Hookdabal**.
 | `demos/milltown-coffee-co/` | Sample one-page preview for Milltown Coffee Co. (Spartanburg, SC) + screenshots |
 | `demos/margaret-river-woodfired-bread/` | Sample one-page preview for Margaret River Woodfired Bread (Margaret River, WA, Australia) + screenshots |
 | `demos/the-bean-box/` | Sample one-page preview for The Bean Box (Hay-on-Wye, Wales, UK) + screenshots |
+| `demos/sweet-spot-bake-shop/` | Sample one-page preview for Sweet Spot Bake Shop (Parksville, BC, Canada) + screenshots |
 | `assets/screenshots/` | Screenshots used on the landing page |
 
 ## Notes
