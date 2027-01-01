@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boulangerie Du Monde — European Bakery &amp; Pastry, Cedarburg WI</title>
+<meta name="description" content="Boulangerie Du Monde — an independent European-style bakery on Washington Avenue in Cedarburg, Wisconsin. Hand-made croissants, pain au chocolat, baguettes, artisan breads and pastries, baked from scratch since 2008.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231e3a5f'/%3E%3Cpath d='M12 36c4-12 14-18 22-18s16 5 18 12c-8 6-30 12-40 6Z' fill='%23f0d48a'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #fbf5ea;
+    --paper-2: #f2e6d0;
+    --ink: #241a12;
+    --muted: #7a6858;
+    --navy: #1e3a5f;
+    --navy-dark: #142942;
+    --gold: #c79a3c;
+    --butter: #f0d48a;
+    --line: #e5d5bd;
+    --white: #fffdf8;
+    --deep: #1b1410;
+    --shadow: 0 22px 48px -26px rgba(27, 20, 16, .55);
+    --radius: 22px;
+    --max: 1140px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    margin: 0;
+  }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+
+  .preview-bar {
+    background: var(--deep);
+    color: #efe2d4;
+    font-size: 13px;
+    letter-spacing: .02em;
+    padding: 9px 18px;
+    text-align: center;
+  }
+  .preview-bar strong { color: #f0d48a; font-weight: 600; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(251, 245, 234, .94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--navy);
+    display: grid; place-items: center; color: #fff;
+    flex: 0 0 auto;
+  }
+  .brand-mark svg { width: 26px; height: 26px; }
+  .brand-name { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 20px; line-height: 1.05; }
+  .brand-sub { display: block; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .links { display: flex; align-items: center; gap: 24px; }
+  .links a { text-decoration: none; font-size: 15px; color: var(--ink); opacity: .82; }
+  .links a:hover { opacity: 1; color: var(--navy-dark); }
+  .links a.btn { opacity: 1; color: #fff; font-size: 14px; }
+  .links a.btn:hover { color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; text-decoration: none;
+    font-weight: 600; font-size: 15px; letter-spacing: .01em;
+    background: var(--navy); color: #fff; border: 1px solid transparent;
+    transition: transform .15s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); background: var(--navy-dark); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn.sun { background: var(--butter); color: var(--deep); }
+  .btn.sun:hover { background: #e2c270; }
+  .btn.small { padding: 10px 16px; font-size: 14px; }
+  .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+  .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 64px 0 44px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--navy-dark); font-weight: 700; margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.3rem); }
+  .hero h1 em { font-style: italic; color: var(--navy); }
+  .hero p.lead { font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: var(--muted); margin: 22px 0 28px; max-width: 34em; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rating-row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-top: 30px; font-size: 14px; color: var(--muted); }
+  .stars { color: var(--gold); letter-spacing: 2px; font-size: 15px; }
+  .rating-row strong { color: var(--ink); }
+
+  .photo-frame {
+    position: relative; border-radius: 28px; overflow: hidden;
+    background: linear-gradient(160deg, #f8e7c2 0%, #d9a94f 46%, #1e3a5f 100%);
+    box-shadow: var(--shadow);
+    aspect-ratio: 4 / 4.4;
+    display: flex; align-items: flex-end;
+  }
+  .photo-caption {
+    width: 100% ;
+    padding: 16px 20px;
+    background: rgba(27, 20, 16, .8);
+    color: #f7ecdf;
+    font-size: 12.5px;
+    letter-spacing: .04em;
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  }
+  .photo-caption span.tag { border: 1px solid rgba(247, 236, 223, .55); border-radius: 999px; padding: 3px 10px; white-space: nowrap; font-size: 11px; }
+  .photo-art { position: absolute; inset: 0; display: grid; place-items: center; opacity: .95; }
+  .photo-art svg { width: 70%; height: auto; }
+
+  /* ---------- Info strip ---------- */
+  .info-strip {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--paper-2);
+  }
+  .info-strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .info-cell { padding: 20px 22px; border-left: 1px solid var(--line); }
+  .info-cell:first-child { border-left: 0; padding-left: 0; }
+  .info-cell .k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .info-cell .v { font-weight: 600; font-size: 15px; }
+  .info-cell .v small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 78px 0; scroll-margin-top: 76px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+  .sec-head p { margin: 10px 0 0; color: var(--muted); max-width: 36em; }
+  .label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--navy-dark); font-weight: 700; margin-bottom: 10px; }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .dish {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 24px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 12px 28px -26px rgba(36, 26, 18, .55);
+  }
+  .dish .dish-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .dish h3 { font-size: 21px; }
+  .dish .badge { align-self: flex-start; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--navy-dark); border: 1px solid #c3d0e3; background: #eef2f8; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .dish p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .menu-note { margin-top: 26px; font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- The bakery ---------- */
+  .shop { background: var(--deep); color: #f6ebe0; }
+  .shop .label { color: #e8c79a; }
+  .shop .sec-head p { color: #c9b6a8; }
+  .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .s-card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13);
+    border-radius: var(--radius); padding: 28px 26px;
+  }
+  .s-card .num { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 30px; color: var(--butter); line-height: 1.1; }
+  .s-card h3 { font-size: 20px; margin: 8px 0 8px; }
+  .s-card p { margin: 0; font-size: 14.5px; color: #d3c2b5; }
+  .shop-quote {
+    margin-top: 22px; padding: 20px 24px; border-radius: 16px;
+    border: 1px dashed rgba(255,255,255,.28); font-size: 14.5px; color: #e7d8cb;
+  }
+  .shop-quote b { color: #f0d48a; }
+
+  /* ---------- Visit ---------- */
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .visit-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+  .visit-card h3 { font-size: 22px; margin-bottom: 14px; }
+  .hours-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .hours-table td { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .hours-table td:last-child { text-align: right; color: var(--navy-dark); white-space: nowrap; }
+  .hours-table tr.closed td:last-child { color: #9c8f82; }
+  .hours-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .contact-list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .contact-list li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; }
+  .contact-list li:last-child { border-bottom: 0; }
+  .contact-list .ci { width: 22px; flex: 0 0 auto; color: var(--navy); }
+  .contact-list .ci svg { width: 17px; height: 17px; margin-top: 4px; }
+  .contact-list a { color: var(--navy-dark); text-decoration: none; }
+  .contact-list a:hover { text-decoration: underline; }
+  .map-box {
+    margin-top: 22px; border-radius: 18px; border: 1px dashed #d9c3b2;
+    background:
+      linear-gradient(90deg, rgba(30, 58, 95, .07) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(0deg, rgba(30, 58, 95, .07) 1px, transparent 1px) 0 0 / 36px 36px,
+      #fbf4ec;
+    height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    text-align: center; font-size: 13px; color: var(--muted); padding: 18px;
+  }
+  .pin { width: 34px; height: 34px; border-radius: 50% 50% 50% 0; background: var(--navy); transform: rotate(-45deg); display: grid; place-items: center; }
+  .pin::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); }
+
+  /* ---------- Story ---------- */
+  .story { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .story-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 44px; align-items: center; }
+  .story-copy p { color: var(--muted); margin: 0 0 16px; font-size: 16px; }
+  .story-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
+  .fact { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .fact b { display: block; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 25px; line-height: 1.1; }
+  .fact span { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- Footer ---------- */
+  footer.site { background: var(--paper-2); border-top: 1px solid var(--line); padding: 44px 0 36px; font-size: 13.5px; color: var(--muted); }
+  .foot-grid { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+  .foot-brand { max-width: 360px; }
+  .foot-brand .brand-name { font-size: 20px; }
+  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .foot-links a { text-decoration: none; color: var(--ink); }
+  .foot-links a:hover { color: var(--navy-dark); }
+  .legal { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .visit-grid, .story-grid { grid-template-columns: 1fr; }
+    .photo-frame { aspect-ratio: 16 / 10; }
+    .menu-grid, .shop-grid { grid-template-columns: 1fr 1fr; }
+    .info-strip .wrap { grid-template-columns: 1fr 1fr; }
+    .info-cell { border-left: 0; padding-left: 0; }
+    .info-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 720px) {
+    .links { position: absolute; top: 76px; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 22px 16px; display: none; }
+    .links.open { display: flex; }
+    .links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .nav-toggle { display: block; }
+    .menu-grid, .shop-grid, .story-facts { grid-template-columns: 1fr; }
+    .hero { padding-top: 40px; }
+    section { padding: 56px 0; scroll-margin-top: 60px; }
+    .visit-card { padding: 24px 18px; }
+    .hours-table td:last-child { white-space: normal; padding-left: 12px; }
+    .photo-frame { aspect-ratio: 4 / 3; }
+    .photo-art { bottom: 92px; }
+    .photo-art svg { width: 46%; }
+    .photo-caption { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 16px; font-size: 11.5px; line-height: 1.4; }
+    .brand-name { font-size: 15.5px; }
+    .brand-sub { display: none; }
+    .brand-mark { width: 36px; height: 36px; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav { height: 60px; }
+    .links { top: 60px; }
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <strong>Free homepage preview</strong> made for Boulangerie Du Monde · concept only, not an official site yet
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Boulangerie Du Monde home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 14.5C6 8.5 11 6 15 6.6c3.3.5 5 2.3 5.5 4.4-5 4.2-13.5 5.8-17 3.5Z" fill="#f0d48a"/><path d="M7.5 12.7c1.6-1.6 3.6-2.6 5.6-3M10.2 14.1c1.5-1.5 3.3-2.4 5.2-2.8M13 14.4c1.2-1.1 2.6-1.8 4-2.1" stroke="#1e3a5f" stroke-width="1.1" stroke-linecap="round"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">Boulangerie Du Monde</span>
+        <span class="brand-sub">Cedarburg · Wisconsin</span>
+      </span>
+    </a>
+    <nav class="links" id="navlinks" aria-label="Main">
+      <a href="#bake">What We Bake</a>
+      <a href="#shop">The Bakery</a>
+      <a href="#visit">Find Us</a>
+      <a href="#story">Our Story</a>
+      <a class="btn small" href="tel:+12623751050">Call 262-375-1050</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Washington Avenue · Cedarburg · Wisconsin</div>
+        <h1>Bread and pastry, <em>hand-made</em> before the town wakes.</h1>
+        <p class="lead">Boulangerie Du Monde is an independent European-style bakery on Washington Avenue in downtown Cedarburg — flaky croissants, pain au chocolat, baguettes and artisan breads, all made by hand from scratch using traditional methods since 2008.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#visit">Find us →</a>
+          <a class="btn ghost" href="#bake">See what we bake</a>
+          <a class="btn ghost" href="tel:+12623751050">Call 262-375-1050</a>
+        </div>
+        <div class="rating-row">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> <strong>4.9</strong> · 321 Google reviews</span>
+          <span><strong>Since 2008</strong></span>
+          <span><strong>Tue–Sat</strong> · 7am–2pm</span>
+        </div>
+      </div>
+
+      <div class="photo-frame" role="img" aria-label="Photo placeholder — add a real photo of the croissant case or the bread shelves">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 420" fill="none">
+            <circle cx="210" cy="210" r="170" fill="#fff" fill-opacity=".12"/>
+            <path d="M78 268c42-92 132-140 214-120 42 10 66 34 70 60-74 58-210 84-284 60Z" fill="#fff" fill-opacity=".92"/>
+            <path d="M120 258c22-30 50-50 80-60M150 276c22-28 48-46 78-56M184 286c22-26 46-42 74-52M222 288c20-22 42-36 66-44" stroke="#1e3a5f" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+            <path d="M108 118c26-30 62-36 92-20 22 12 34 30 36 52-11 22-50 30-80 20-26-8-48-26-48-52Z" fill="#fff" fill-opacity=".8"/>
+            <path d="M128 140c16-18 36-24 56-22M148 152c14-16 32-22 50-20" stroke="#c79a3c" stroke-width="7" stroke-linecap="round"/>
+            <path d="M82 336c40-12 80-12 120 0s80 12 120 0 58-8 78-2" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — drop in a shot of the pastry case, croissants or the bread shelves</span><span class="tag">Replace before launch</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="wrap">
+      <div class="info-cell"><div class="k">Where</div><div class="v">W62 N588 Washington Ave <small>Cedarburg, WI 53012</small></div></div>
+      <div class="info-cell"><div class="k">Hours</div><div class="v">Tue–Sat 7am–2pm <small>Closed Sunday &amp; Monday</small></div></div>
+      <div class="info-cell"><div class="k">Phone</div><div class="v"><a href="tel:+12623751050" style="text-decoration:none">262-375-1050</a></div></div>
+      <div class="info-cell"><div class="k">Since 2008</div><div class="v">Baked by hand <small>from scratch, every morning</small></div></div>
+    </div>
+  </div>
+
+  <!-- WHAT WE BAKE -->
+  <section id="bake">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">crisp · buttery · fresh from the oven</div>
+          <h2>What we bake</h2>
+          <p>European-style artisan breads and pastries, made by hand from scratch with traditional methods and recipes — the case is small, and it changes daily.</p>
+        </div>
+        <a class="btn" href="https://www.facebook.com/264171495772" target="_blank" rel="noopener">See this week's case on Facebook →</a>
+      </div>
+
+      <div class="menu-grid">
+        <article class="dish">
+          <div class="dish-top"><h3>Croissants &amp; viennoiserie</h3></div>
+          <span class="badge">Our top seller</span>
+          <p>The flaky butter croissant, and the <strong>Pain au Chocolat</strong> — a buttery croissant around a stick of chocolate — are the two that people come back for. Also almond croissants, bear claws, raspberry danish, schnecken and morning buns.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Baguettes &amp; daily breads</h3></div>
+          <span class="badge">Baked fresh each morning</span>
+          <p>Petite baguettes, sourdough, brioche, Kalamata olive and roasted garlic ciabatta, pretzel rolls, cinnamon raisin and herb-garlic breadsticks — loaves to take home for the table.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Monthly features</h3></div>
+          <span class="badge">Only once or twice a month</span>
+          <p>A rotating Features Menu of popular specials that appear only once or twice a month — gibassier, the orange-scented Provençal bread, is one of them — plus special menus for holidays and festival weekends.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Cakes, tortes &amp; cookies</h3></div>
+          <span class="badge">Made in-house</span>
+          <p>Tortes and other desserts, cupcakes (the carrot cupcake with cream cheese frosting has its fans), and double chocolate chip cookies — sweet treats from the same scratch kitchen.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Savoury for breakfast &amp; lunch</h3></div>
+          <span class="badge">Grab and go</span>
+          <p>Ham and Swiss croissants, filled rolls, herb and garlic breadsticks and savoury pastries — a proper European breakfast on the way down Washington Avenue.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>No shortcuts</h3></div>
+          <span class="badge">Since 2008</span>
+          <p>High quality and authenticity first: no cheap ingredients, no shortcuts — everything is hand-made in the bakery, the way a neighbourhood boulangerie should be.</p>
+        </article>
+      </div>
+
+      <p class="menu-note">Small batches mean the case can sell out — locals say to come early, especially on weekends and holidays. For today's menu and the monthly features, check the Facebook page or call 262-375-1050.</p>
+    </div>
+  </section>
+
+  <!-- THE BAKERY -->
+  <section id="shop" class="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">Inside the bakery</div>
+          <h2>The bakery</h2>
+          <p>A real French-style bakery on Washington Avenue — the bakers are in long before the doors open, and the smell reaches the street.</p>
+        </div>
+        <a class="btn sun" href="https://maps.google.com/?cid=7525581500875465935" target="_blank" rel="noopener">Directions →</a>
+      </div>
+
+      <div class="shop-grid">
+        <div class="s-card">
+          <div class="num">01</div>
+          <h3>Up before dawn</h3>
+          <p>The dough for the sticky buns is mixed at 11pm. The head baker joins at 2am to cut and hand-shape every piece, the dough rises for an hour or two, baking starts at 4am — and the doors open at 7.</p>
+        </div>
+        <div class="s-card">
+          <div class="num">02</div>
+          <h3>From scratch, by hand</h3>
+          <p>Owner and head baker Brad Brandolino has run the bakery since it opened in 2008. Everything is crafted by hand from scratch with traditional methods — “no shortcuts, no cheap ingredients.”</p>
+        </div>
+        <div class="s-card">
+          <div class="num">03</div>
+          <h3>A neighbourhood favourite</h3>
+          <p>Named a Nextdoor Neighborhood Fave in 2017, 2018, 2019, 2023, 2024 and 2025 — and locals and European travellers alike compare the croissants to the ones back home.</p>
+        </div>
+      </div>
+
+      <div class="shop-quote">
+        <b>“There is nothing that smacks of the chain store at Boulangerie Du Monde, and much that suggests a bit of Paris.”</b> — The News Graphic, November 2008. <b>“Our top priority was high quality and authenticity. Much of what we do, you won't find elsewhere.”</b> — owner Brad Brandolino
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">Plan your visit</div>
+          <h2>Find us</h2>
+          <p>We're on Washington Avenue in downtown Cedarburg, a short stroll from Cedar Creek and the historic centre. Open Tuesday to Saturday, 7am to 2pm — do call ahead around holidays.</p>
+        </div>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>Opening hours</h3>
+          <table class="hours-table">
+            <tr class="closed"><td>Monday</td><td>Closed</td></tr>
+            <tr><td>Tuesday</td><td>7:00 am – 2:00 pm</td></tr>
+            <tr><td>Wednesday</td><td>7:00 am – 2:00 pm</td></tr>
+            <tr><td>Thursday</td><td>7:00 am – 2:00 pm</td></tr>
+            <tr><td>Friday</td><td>7:00 am – 2:00 pm</td></tr>
+            <tr><td>Saturday</td><td>7:00 am – 2:00 pm</td></tr>
+            <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+          </table>
+          <p class="hours-note">Hours from the bakery's Google listing and public directories (checked 1 January 2027). Hours can change around holidays — check Facebook or ring ahead.</p>
+        </div>
+
+        <div class="visit-card">
+          <h3>Get in touch</h3>
+          <ul class="contact-list">
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11.2A7 7 0 0 0 5 9.8C5 15.4 12 21 12 21Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <span>W62 N588 Washington Ave<br>Cedarburg, WI 53012, United States</span>
+            </li>
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h3.5l2 5-2.4 1.6a12 12 0 0 0 5.3 5.3L15 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <a href="tel:+12623751050">262-375-1050</a>
+            </li>
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <a href="mailto:boulangeriedumonde@hotmail.com">boulangeriedumonde@hotmail.com</a>
+            </li>
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M14 8h3l2-3v10l-2-3h-3v6H5V2h9v6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <a href="https://www.facebook.com/264171495772" target="_blank" rel="noopener">Facebook — Boulangerie Du Monde</a>
+            </li>
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <a href="https://www.travelwisconsin.com/food-drink/cafes-coffee-shops/boulangerie-du-monde" target="_blank" rel="noopener">Listed on Travel Wisconsin</a>
+            </li>
+          </ul>
+          <div class="map-box" role="img" aria-label="Map placeholder — embed a Google Map at launch">
+            <span class="pin" aria-hidden="true"></span>
+            <span><strong>Map placeholder</strong><br>W62 N588 Washington Ave, Cedarburg WI<br><a href="https://maps.google.com/?cid=7525581500875465935" target="_blank" rel="noopener" style="color:var(--navy-dark)">Open in Google Maps →</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="story">
+    <div class="wrap story-grid">
+      <div class="photo-frame" style="aspect-ratio: 4 / 3.1; background: linear-gradient(150deg, #f8ead0 0%, #dfb463 48%, #24466f 100%); box-shadow: none;">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 320" fill="none">
+            <path d="M40 252c40-14 80-14 120 0s80 14 120 0 60-10 100-4" stroke="#fff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/>
+            <path d="M124 236V120c0-8 8-14 18-14s18 6 18 14v116" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-opacity=".85"/>
+            <path d="M160 236V128M160 166c-20-10-36-10-48-4M160 150c20-14 38-14 52-6" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-opacity=".7"/>
+            <circle cx="296" cy="128" r="42" fill="#fff" fill-opacity=".82"/>
+            <path d="M268 140c12-24 44-30 60-8-10 16-40 22-60 8Z" fill="#c79a3c"/>
+            <path d="M292 130c6-6 14-8 20-6" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — the storefront on Washington Avenue or a tray of fresh croissants</span><span class="tag">Replace before launch</span></div>
+      </div>
+
+      <div class="story-copy">
+        <div class="label">Independent · Cedarburg, Wisconsin</div>
+        <h2>“Bakery of the World” on Washington Avenue</h2>
+        <p>Boulangerie Du Monde opened on Washington Avenue in 2008 — a Paris-inspired bakery in one of Wisconsin's prettiest historic downtowns, founded by owner and head baker Brad Brandolino. Its name means “Bakery of the World,” and the idea has stayed the same ever since: real bread and pastry, made by hand from scratch, using traditional methods and recipes.</p>
+        <p>“Our top priority was high quality and authenticity,” Brad told The News Graphic in 2008. “Much of what we do, you won't find elsewhere. We take no shortcuts, we use no cheap ingredients — we feel it will eventually pay off.”</p>
+        <p>It did. Today the bakery has 321 Google reviews and a 4.9-star rating, and Nextdoor neighbours have named it a local favourite in six different years. Visitors from Europe say the chocolate croissants and petite baguettes hold their own against the ones back home — and Cedarburg locals just know to get there before the case empties.</p>
+        <div class="story-facts">
+          <div class="fact"><b>4.9 ★</b><span>321 Google reviews</span></div>
+          <div class="fact"><b>2008</b><span>Opened on Washington Avenue, Cedarburg</span></div>
+          <div class="fact"><b>6×</b><span>Nextdoor Neighborhood Fave (2017–2025)</span></div>
+          <div class="fact"><b>Tue–Sat</b><span>7:00 am – 2:00 pm · closed Sun &amp; Mon</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-name">Boulangerie Du Monde</div>
+        <p style="margin:10px 0 0">W62 N588 Washington Ave, Cedarburg WI 53012 · 262-375-1050 · boulangeriedumonde@hotmail.com</p>
+      </div>
+      <div class="foot-links">
+        <a href="#bake">What We Bake</a>
+        <a href="#shop">The Bakery</a>
+        <a href="#visit">Find Us</a>
+        <a href="#story">Our Story</a>
+        <a href="https://www.facebook.com/264171495772" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="legal">
+      This is a free, informal homepage preview created for Boulangerie Du Monde by Hookdabal (Dohyun Jeong) on 1 January 2027. It is not an official website. All details — address, phone, rating, hours and descriptions — were taken from the bakery's own public listings and local coverage (Google Maps, Travel Wisconsin, Nextdoor, AllBiz, The News Graphic, Curb / UW–Madison SJMC, Restaurantji). Photos are placeholders. Prices, menu items and opening times can change — please check with the bakery before visiting.
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.getElementById('navToggle');
+    var l = document.getElementById('navlinks');
+    if (!t || !l) return;
+    t.addEventListener('click', function () {
+      var open = l.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    l.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'A') {
+        l.classList.remove('open');
+        t.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
