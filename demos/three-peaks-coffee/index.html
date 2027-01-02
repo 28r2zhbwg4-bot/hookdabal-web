@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Peaks Coffee — Specialty Coffee &amp; House Baking, Clyde, Central Otago</title>
+<meta name="description" content="Three Peaks Coffee — a small, family-owned café on Matau Street in Clyde, Central Otago, across from the historic Clyde Bridge. Specialty coffee, donuts, brioche, double-baked croissants, scones and pies from Gloria Bakery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23262d31'/%3E%3Cpath d='M8 44 22 22l8 12 8-16 18 26Z' fill='%23d2ab5a'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f7f3ec;
+    --paper-2: #eee8dc;
+    --ink: #1e2326;
+    --muted: #6b675e;
+    --slate: #2c3438;
+    --slate-dark: #1b2124;
+    --alpine: #2f5d78;
+    --alpine-dark: #1f4157;
+    --gold: #c39a45;
+    --tussock: #e3c47e;
+    --line: #ddd5c5;
+    --white: #fffdf8;
+    --deep: #171c1f;
+    --shadow: 0 22px 48px -26px rgba(23, 28, 31, .6);
+    --radius: 22px;
+    --max: 1140px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    margin: 0;
+  }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+
+  .preview-bar {
+    background: var(--deep);
+    color: #e9e2d6;
+    font-size: 13px;
+    letter-spacing: .02em;
+    padding: 9px 18px;
+    text-align: center;
+  }
+  .preview-bar strong { color: var(--tussock); font-weight: 600; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(247, 243, 236, .94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--slate);
+    display: grid; place-items: center; color: #fff;
+    flex: 0 0 auto;
+  }
+  .brand-mark svg { width: 28px; height: 28px; }
+  .brand-name { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 20px; line-height: 1.05; }
+  .brand-sub { display: block; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .links { display: flex; align-items: center; gap: 24px; }
+  .links a { text-decoration: none; font-size: 15px; color: var(--ink); opacity: .82; }
+  .links a:hover { opacity: 1; color: var(--alpine-dark); }
+  .links a.btn { opacity: 1; color: #fff; font-size: 14px; }
+  .links a.btn:hover { color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; text-decoration: none;
+    font-weight: 600; font-size: 15px; letter-spacing: .01em;
+    background: var(--slate); color: #fff; border: 1px solid transparent;
+    transition: transform .15s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); background: var(--slate-dark); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn.sun { background: var(--tussock); color: var(--deep); }
+  .btn.sun:hover { background: #d6b566; }
+  .btn.small { padding: 10px 16px; font-size: 14px; }
+  .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+  .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 64px 0 44px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--alpine-dark); font-weight: 700; margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.3rem); }
+  .hero h1 em { font-style: italic; color: var(--alpine); }
+  .hero p.lead { font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: var(--muted); margin: 22px 0 28px; max-width: 34em; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rating-row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-top: 30px; font-size: 14px; color: var(--muted); }
+  .stars { color: var(--gold); letter-spacing: 2px; font-size: 15px; }
+  .rating-row strong { color: var(--ink); }
+
+  .photo-frame {
+    position: relative; border-radius: 28px; overflow: hidden;
+    background: linear-gradient(160deg, #f3e3c0 0%, #cfa455 44%, #2f5d78 100%);
+    box-shadow: var(--shadow);
+    aspect-ratio: 4 / 4.4;
+    display: flex; align-items: flex-end;
+  }
+  .photo-caption {
+    width: 100% ;
+    padding: 16px 20px;
+    background: rgba(23, 28, 31, .82);
+    color: #efe7da;
+    font-size: 12.5px;
+    letter-spacing: .04em;
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  }
+  .photo-caption span.tag { border: 1px solid rgba(239, 231, 218, .55); border-radius: 999px; padding: 3px 10px; white-space: nowrap; font-size: 11px; }
+  .photo-art { position: absolute; inset: 0; display: grid; place-items: center; opacity: .96; }
+  .photo-art svg { width: 78%; height: auto; }
+
+  /* ---------- Info strip ---------- */
+  .info-strip {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--paper-2);
+  }
+  .info-strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .info-cell { padding: 20px 22px; border-left: 1px solid var(--line); }
+  .info-cell:first-child { border-left: 0; padding-left: 0; }
+  .info-cell .k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .info-cell .v { font-weight: 600; font-size: 15px; }
+  .info-cell .v small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 78px 0; scroll-margin-top: 76px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+  .sec-head p { margin: 10px 0 0; color: var(--muted); max-width: 36em; }
+  .label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--alpine-dark); font-weight: 700; margin-bottom: 10px; }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .dish {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 24px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 12px 28px -26px rgba(30, 35, 38, .55);
+  }
+  .dish .dish-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .dish h3 { font-size: 21px; }
+  .dish .badge { align-self: flex-start; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--alpine-dark); border: 1px solid #b9cdd9; background: #eaf1f5; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .dish p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .menu-note { margin-top: 26px; font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- The café ---------- */
+  .shop { background: var(--deep); color: #f2ece2; }
+  .shop .label { color: #e0c184; }
+  .shop .sec-head p { color: #bcb4a6; }
+  .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .s-card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13);
+    border-radius: var(--radius); padding: 28px 26px;
+  }
+  .s-card .num { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 30px; color: var(--tussock); line-height: 1.1; }
+  .s-card h3 { font-size: 20px; margin: 8px 0 8px; }
+  .s-card p { margin: 0; font-size: 14.5px; color: #cdc5b8; }
+  .shop-quote {
+    margin-top: 22px; padding: 20px 24px; border-radius: 16px;
+    border: 1px dashed rgba(255,255,255,.28); font-size: 14.5px; color: #e4dbcd;
+  }
+  .shop-quote b { color: #e3c47e; }
+
+  /* ---------- Visit ---------- */
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .visit-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+  .visit-card h3 { font-size: 22px; margin-bottom: 14px; }
+  .hours-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .hours-table td { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .hours-table td:last-child { text-align: right; color: var(--alpine-dark); white-space: nowrap; }
+  .hours-table tr.closed td:last-child { color: #9c9384; }
+  .hours-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .contact-list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .contact-list li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; }
+  .contact-list li:last-child { border-bottom: 0; }
+  .contact-list .ci { width: 22px; flex: 0 0 auto; color: var(--alpine); }
+  .contact-list .ci svg { width: 17px; height: 17px; margin-top: 4px; }
+  .contact-list a { color: var(--alpine-dark); text-decoration: none; }
+  .contact-list a:hover { text-decoration: underline; }
+  .map-box {
+    margin-top: 22px; border-radius: 18px; border: 1px dashed #c9c0ad;
+    background:
+      linear-gradient(90deg, rgba(47, 93, 120, .07) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(0deg, rgba(47, 93, 120, .07) 1px, transparent 1px) 0 0 / 36px 36px,
+      #f8f3e9;
+    height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    text-align: center; font-size: 13px; color: var(--muted); padding: 18px;
+  }
+  .pin { width: 34px; height: 34px; border-radius: 50% 50% 50% 0; background: var(--alpine); transform: rotate(-45deg); display: grid; place-items: center; }
+  .pin::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); }
+
+  /* ---------- Story ---------- */
+  .story { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .story-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 44px; align-items: center; }
+  .story-copy h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin: 0 0 16px; }
+  .story-copy p { color: var(--muted); margin: 0 0 16px; font-size: 16px; }
+  .story-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
+  .fact { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .fact b { display: block; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 25px; line-height: 1.1; }
+  .fact span { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- Footer ---------- */
+  footer.site { background: var(--paper-2); border-top: 1px solid var(--line); padding: 44px 0 36px; font-size: 13.5px; color: var(--muted); }
+  .foot-grid { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+  .foot-brand { max-width: 360px; }
+  .foot-brand .brand-name { font-size: 20px; }
+  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .foot-links a { text-decoration: none; color: var(--ink); }
+  .foot-links a:hover { color: var(--alpine-dark); }
+  .legal { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .visit-grid, .story-grid { grid-template-columns: 1fr; }
+    .photo-frame { aspect-ratio: 16 / 10; }
+    .menu-grid, .shop-grid { grid-template-columns: 1fr 1fr; }
+    .info-strip .wrap { grid-template-columns: 1fr 1fr; }
+    .info-cell { border-left: 0; padding-left: 0; }
+    .info-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 720px) {
+    .links { position: absolute; top: 76px; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 22px 16px; display: none; }
+    .links.open { display: flex; }
+    .links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .nav-toggle { display: block; }
+    .menu-grid, .shop-grid, .story-facts { grid-template-columns: 1fr; }
+    .hero { padding-top: 40px; }
+    section { padding: 56px 0; scroll-margin-top: 60px; }
+    .visit-card { padding: 24px 18px; }
+    .hours-table td:last-child { white-space: normal; padding-left: 12px; }
+    .photo-frame { aspect-ratio: 4 / 3; }
+    .photo-art { bottom: 92px; }
+    .photo-art svg { width: 46%; }
+    .photo-caption { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 16px; font-size: 11.5px; line-height: 1.4; }
+    .brand-name { font-size: 15.5px; }
+    .brand-sub { display: none; }
+    .brand-mark { width: 36px; height: 36px; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav { height: 60px; }
+    .links { top: 60px; }
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <strong>Free homepage preview</strong> made for Three Peaks Coffee · concept only, not an official site yet
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Three Peaks Coffee home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M1.5 19 8 8l3.4 5.2L15 6l7.5 13Z" fill="#e3c47e"/><path d="M8 8 6.6 10.3 8 11.4l1.5-1.2Z" fill="#fffdf8"/><path d="M15 6l-1.7 3 1.7 1.2 1.8-1.5Z" fill="#fffdf8"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">Three Peaks Coffee</span>
+        <span class="brand-sub">Clyde · Central Otago</span>
+      </span>
+    </a>
+    <nav class="links" id="navlinks" aria-label="Main">
+      <a href="#cabinet">The Cabinet</a>
+      <a href="#cafe">The Café</a>
+      <a href="#visit">Visit</a>
+      <a href="#story">Our Story</a>
+      <a class="btn small" href="tel:+642040838291">Call 020 408 8291</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Matau Street · Clyde · Central Otago</div>
+        <h1>Specialty coffee and <em>buttery treats</em>, across the Clyde Bridge.</h1>
+        <p class="lead">Three Peaks Coffee is a small, family-owned café in a former butcher's shop on Matau Street in Clyde — right across from the historic Clyde Bridge. Specialty coffee served in a handmade ceramic mug, Charlotte's donuts, brioche and double-baked croissants, baked here each morning.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#visit">Find us →</a>
+          <a class="btn ghost" href="#cabinet">See the cabinet</a>
+          <a class="btn ghost" href="tel:+642040838291">Call 020 408 8291</a>
+        </div>
+        <div class="rating-row">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> <strong>4.9</strong> · 177 Google reviews</span>
+          <span><strong>Opened 2024</strong></span>
+          <span><strong>Mon–Fri</strong> · 7am–2pm</span>
+        </div>
+      </div>
+
+      <div class="photo-frame" role="img" aria-label="Photo placeholder — add a real photo of the cabinet, a flat white or the mountain view">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 420" fill="none">
+            <circle cx="210" cy="210" r="172" fill="#fff" fill-opacity=".12"/>
+            <path d="M58 262 132 128l44 70 40-88 106 152Z" fill="#fff" fill-opacity=".9"/>
+            <path d="m132 128-14 26 14 12 16-14Z" fill="#2f5d78" fill-opacity=".55"/>
+            <path d="m216 110-18 34 18 14 20-18Z" fill="#2f5d78" fill-opacity=".55"/>
+            <path d="M110 262c0-10 8-18 18-18h92c10 0 18 8 18 18v10H110Z" fill="#c39a45"/>
+            <path d="M238 250c22-6 36 6 34 22-2 14-16 22-34 16" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+            <path d="M136 226c6-14 20-20 34-16M160 226c6-14 20-20 34-16" stroke="#fff" stroke-opacity=".75" stroke-width="8" stroke-linecap="round"/>
+            <path d="M78 320c40-12 80-12 120 0s80 12 120 0 42-8 66-2" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — drop in a shot of the cabinet, the donuts or the view across the river</span><span class="tag">Replace before launch</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="wrap">
+      <div class="info-cell"><div class="k">Where</div><div class="v">6 Matau St <small>Clyde 9330, Central Otago</small></div></div>
+      <div class="info-cell"><div class="k">Hours</div><div class="v">Mon–Fri 7am–2pm <small>Sat–Sun 8am–2pm</small></div></div>
+      <div class="info-cell"><div class="k">Phone</div><div class="v"><a href="tel:+642040838291" style="text-decoration:none">020 408 8291</a></div></div>
+      <div class="info-cell"><div class="k">Opened 2024</div><div class="v">Charlotte &amp; Blair <small>coffee, baking &amp; kai</small></div></div>
+    </div>
+  </div>
+
+  <!-- THE CABINET -->
+  <section id="cabinet">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">fresh · flaky · made here most mornings</div>
+          <h2>The cabinet</h2>
+          <p>Everything sweet in the cabinet is Charlotte's doing — and it changes with the season. The hot pies come from Gloria Bakery in Dunedin, the bread and bagels from Berry Farm Bakery in Alexandra. Come early; the good ones go.</p>
+        </div>
+        <a class="btn" href="https://maps.google.com/?cid=7783333412412119259" target="_blank" rel="noopener">See what's on today →</a>
+      </div>
+
+      <div class="menu-grid">
+        <article class="dish">
+          <div class="dish-top"><h3>Donuts &amp; brioche</h3></div>
+          <span class="badge">The stars of the show</span>
+          <p>Pillowy donuts with rotating toppings — chocolate lamington, Biscoff, Whittaker's Black Forest — and "brioche for days" (cinny and boujee brioche included). Then there's the <strong>Biscoff NYC cookie</strong> people write reviews about.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Double-baked croissants &amp; danishes</h3></div>
+          <span class="badge">Fresh from the oven</span>
+          <p>Double-baked croissants, apricot danishes, cinnamon danishes and other flaky things that are hard to walk past. Regulars also rave about the raspberry and chocolate muffins.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Scones, scrolls &amp; slices</h3></div>
+          <span class="badge">Clyde classics</span>
+          <p>Clyde classic scones, nostalgic cheesy scrolls, mousetraps, goody gum drop slice, raw treats and chia pots — the cabinet favourites that keep locals coming back.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Hot pies from Gloria Bakery</h3></div>
+          <span class="badge">Dunedin favourite</span>
+          <p>Beef brisket and creamy chicken pies supplied by Gloria Bakery in Dunedin, plus bread, buns and bagels from Berry Farm Bakery in Alexandra — the best of the neighbours, brought to Clyde.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Toasties &amp; seasonal plates</h3></div>
+          <span class="badge">Made to order</span>
+          <p>HCT (ham, cheese &amp; tomato relish), creamy mushroom, Reuben and breakie buns — plus seasonal bakes like the gluten-free lemon and raspberry cake with Central Otago berries and flowers.</p>
+        </article>
+        <article class="dish">
+          <div class="dish-top"><h3>Coffee, tea &amp; fluffies</h3></div>
+          <span class="badge">In a handmade mug</span>
+          <p>Long black, flat white (oat milk, no problem), fluffy, matcha and milkshakes — specialty coffee from a small New Zealand roaster, poured into a locally made ceramic mug. Takeaway cups too.</p>
+        </article>
+      </div>
+
+      <p class="menu-note">The cabinet changes daily and seasonal menus come and go — Christmas grazing boards and salads, the Clyde Classic race-day menu, even a coffee cart at the school. For today's cabinet, check the café's Facebook page or ring 020 408 8291.</p>
+    </div>
+  </section>
+
+  <!-- THE CAFE -->
+  <section id="cafe" class="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">Inside the café</div>
+          <h2>The café</h2>
+          <p>A small stucco building on the other side of the Clyde Bridge — once a butcher's shop, now a little room that smells of coffee and baking.</p>
+        </div>
+        <a class="btn sun" href="https://maps.google.com/?cid=7783333412412119259" target="_blank" rel="noopener">Directions →</a>
+      </div>
+
+      <div class="shop-grid">
+        <div class="s-card">
+          <div class="num">01</div>
+          <h3>A former butcher's shop</h3>
+          <p>You can still spot the old chiller walls and the slider doors in the ceiling, now mixed with sleek wooden features. The retractable doors open onto uninterrupted views of the mountain range outside.</p>
+        </div>
+        <div class="s-card">
+          <div class="num">02</div>
+          <h3>Charlotte &amp; Blair</h3>
+          <p>They opened Three Peaks Coffee in autumn 2024 — their first time in hospitality, and it shows that they're right at home behind the coffee machine. Charlotte does the baking; Blair is on the coffee.</p>
+        </div>
+        <div class="s-card">
+          <div class="num">03</div>
+          <h3>Part of the town</h3>
+          <p>Early risers and tradies pull up on the way to the first job. The team also caters events like the WoolOn fashion show and runs a coffee cart at the Clyde Classic — the café is a Clyde fixture now.</p>
+        </div>
+      </div>
+
+      <div class="shop-quote">
+        <b>“Went with family, who described Three Peaks as 'the best coffee in Central Otago'.”</b> — Tripadvisor review, January 2025. <b>“Outstanding kind service, great food and drinks — great to chat with Charlotte and Blair who make it a special place.”</b> — Tripadvisor review, December 2026.
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label">Plan your visit</div>
+          <h2>Find us</h2>
+          <p>On Matau Street in Clyde, just across the Clyde Bridge from Earnscleugh — about 25 minutes from Alexandra and an hour from Queenstown. There's a small table in the corner and a bar leaner, or grab a takeaway for the road.</p>
+        </div>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>Opening hours</h3>
+          <table class="hours-table">
+            <tr><td>Monday</td><td>7:00 am – 2:00 pm</td></tr>
+            <tr><td>Tuesday</td><td>7:00 am – 2:00 pm</td></tr>
+            <tr><td>Wednesday</td><td>7:00 am – 2:00 pm</td></tr>
+            <tr><td>Thursday</td><td>7:00 am – 2:00 pm</td></tr>
+            <tr><td>Friday</td><td>7:00 am – 2:00 pm</td></tr>
+            <tr><td>Saturday</td><td>8:00 am – 2:00 pm</td></tr>
+            <tr><td>Sunday</td><td>8:00 am – 2:00 pm</td></tr>
+          </table>
+          <p class="hours-note">Hours from the café's Google listing and public directories (checked 2 January 2027). Hours can change around holidays and events — check Facebook or ring ahead.</p>
+        </div>
+
+        <div class="visit-card">
+          <h3>Get in touch</h3>
+          <ul class="contact-list">
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11.2A7 7 0 0 0 5 9.8C5 15.4 12 21 12 21Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <span>6 Matau St<br>Clyde 9330, Central Otago, New Zealand</span>
+            </li>
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h3.5l2 5-2.4 1.6a12 12 0 0 0 5.3 5.3L15 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <a href="tel:+642040838291">020 408 8291</a>
+            </li>
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <a href="mailto:threepeakscoffee.3@gmail.com">threepeakscoffee.3@gmail.com</a>
+            </li>
+            <li>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <a href="https://maps.google.com/?cid=7783333412412119259" target="_blank" rel="noopener">Find us on Google Maps</a>
+            </li>
+          </ul>
+          <div class="map-box" role="img" aria-label="Map placeholder — embed a Google Map at launch">
+            <span class="pin" aria-hidden="true"></span>
+            <span><strong>Map placeholder</strong><br>6 Matau St, Clyde 9330, New Zealand<br><a href="https://maps.google.com/?cid=7783333412412119259" target="_blank" rel="noopener" style="color:var(--alpine-dark)">Open in Google Maps →</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="story">
+    <div class="wrap story-grid">
+      <div class="photo-frame" style="aspect-ratio: 4 / 3.1; background: linear-gradient(150deg, #f4e6c5 0%, #cfa659 46%, #24495f 100%); box-shadow: none;">
+        <div class="photo-art" aria-hidden="true">
+          <svg viewBox="0 0 420 320" fill="none">
+            <path d="M40 252c40-14 80-14 120 0s80 14 120 0 60-10 100-4" stroke="#fff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/>
+            <path d="M100 250 168 130l40 64 34-76 96 132" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".85"/>
+            <circle cx="308" cy="104" r="34" fill="#fff" fill-opacity=".85"/>
+            <path d="M62 128c22-14 48-14 70 0-10 18-56 18-70 0Z" fill="#fff" fill-opacity=".7"/>
+            <path d="M296 196c18-4 28 6 26 18-2 12-14 18-28 12" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-opacity=".8"/>
+            <path d="M136 196h64c8 0 14 6 14 14s-6 14-14 14h-64Z" fill="#fff" fill-opacity=".85"/>
+          </svg>
+        </div>
+        <div class="photo-caption"><span>Photo placeholder — the building on Matau Street or the mountain view from the doors</span><span class="tag">Replace before launch</span></div>
+      </div>
+
+      <div class="story-copy">
+        <div class="label">Family-owned · Clyde, Central Otago</div>
+        <h2>Three peaks, one small stucco building</h2>
+        <p>Three Peaks Coffee opened in autumn 2024 in a little stucco building on the other side of the Clyde Bridge from Earnscleugh. Charlotte and Blair are the duo behind it, leaning into their love of brews and baked goods — their first time in hospitality, and it's immediately evident they're both right at home behind the coffee machine.</p>
+        <p>Beans come from a small New Zealand roaster and are poured into locally made ceramic mugs. Charlotte makes everything sweet in the cabinet herself — donuts, brioche, double-baked croissants, cookies and scones — while the hot pies come from Gloria Bakery and the bread from Berry Farm Bakery in Alexandra. Originally a butcher's shop, the room still shows its chiller walls and slider doors in the ceiling among the new wooden features.</p>
+        <p>Locals call it the best coffee in Central Otago. With 4.9 stars from 177 Google reviews and reviewers thanking Charlotte and Blair by name, it has become a proper Clyde fixture — the sort of place early risers and tradies stop at before the first job of the morning.</p>
+        <div class="story-facts">
+          <div class="fact"><b>4.9 ★</b><span>177 Google reviews</span></div>
+          <div class="fact"><b>2024</b><span>Opened in Clyde by Charlotte &amp; Blair</span></div>
+          <div class="fact"><b>6 Matau St</b><span>Across the historic Clyde Bridge</span></div>
+          <div class="fact"><b>7am</b><span>Weekday opening · 8am weekends</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-name">Three Peaks Coffee</div>
+        <p style="margin:10px 0 0">6 Matau St, Clyde 9330, Central Otago · 020 408 8291 · threepeakscoffee.3@gmail.com</p>
+      </div>
+      <div class="foot-links">
+        <a href="#cabinet">The Cabinet</a>
+        <a href="#cafe">The Café</a>
+        <a href="#visit">Visit</a>
+        <a href="#story">Our Story</a>
+        <a href="https://maps.google.com/?cid=7783333412412119259" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+    <div class="legal">
+      This is a free, informal homepage preview created for Three Peaks Coffee by Hookdabal (Dohyun Jeong) on 2 January 2027. It is not an official website. All details — address, phone, rating, hours and descriptions — were taken from public listings and coverage (Google Maps, Neat Places, Tripadvisor, rohe.nz, the café's own public Facebook posts, Clyde Classic). Photos are placeholders. Prices, menu items and opening times can change — please check with the café before visiting.
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.getElementById('navToggle');
+    var l = document.getElementById('navlinks');
+    if (!t || !l) return;
+    t.addEventListener('click', function () {
+      var open = l.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    l.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'A') {
+        l.classList.remove('open');
+        t.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
